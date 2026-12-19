@@ -2,18 +2,83 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f5fb;color:#192041;font:16px system-ui,sans-serif}main{width:min(920px,92%);margin:32px auto 70px}header,.row,summary{display:flex;align-items:center;gap:14px}header{justify-content:space-between;margin-bottom:26px;font-weight:750}i{background:#593ce7;color:white;padding:6px 10px;border-radius:10px;font-style:normal;margin-right:8px}small,.tag{font-size:12px;letter-spacing:1.2px;font-weight:750}header small{color:#626883}article{position:relative;overflow:hidden;background:linear-gradient(112deg,#30248e,#6244eb 75%,#816aff);border-radius:26px;color:white;padding:38px;isolation:isolate}svg{position:absolute;width:37%;right:1%;top:50%;transform:translateY(-50%);z-index:-1}h1{font-size:clamp(34px,5vw,54px);letter-spacing:-.05em;margin:8px 0 25px}article small{color:#d7d4ff}.meter{width:58%}.row{justify-content:space-between;font-size:14px}.bar{display:flex;gap:5px;margin:12px 0}.bar span{height:11px;background:#ffffff40;flex:1;border-radius:5px}.bar .hit{background:#bffc66}h2{font-size:26px;letter-spacing:-.04em;margin:34px 0 16px}details{background:white;border:1px solid #e1e3ef;border-radius:19px;margin:12px 0}summary{cursor:pointer;list-style:none;padding:22px}summary::-webkit-details-marker{display:none}summary:after{content:'＋';color:#676688;font-size:22px}details[open] summary:after{content:'−'}strong{flex:1;font-size:19px}.badge{background:#e2faee;color:#12654f;font-size:13px;font-weight:650;padding:6px 11px;border-radius:22px}.next{background:#edeaff;color:#563cc6}.topics{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;padding:0 24px 18px}.topic{display:flex;gap:12px;padding:15px 0;border-top:1px solid #eff0f6;align-items:center;font-weight:550}.topic b{color:#5943d4;background:#efedff;border-radius:10px;display:grid;place-items:center;min-width:36px;height:36px;font-size:19px}.topic:nth-child(3n+2) b{background:#fff0d9;color:#965318}.topic:nth-child(3n) b{background:#dff7f2;color:#116f62}footer{color:#626883;text-align:center;font-size:13px;margin:24px}
 @media(max-width:620px){main{margin-top:22px}article{padding:24px 19px}svg{width:39%;top:30%;right:-2%}.meter{width:100%;margin-top:40px}.topics{grid-template-columns:1fr;padding:0 16px 10px}summary{padding:18px 14px;gap:7px}strong{font-size:17px}.badge{font-size:12px}header{font-size:14px}header small{font-size:10px}h1{font-size:clamp(25px,7vw,34px)}}
+
+section,nav{background:white;border:1px solid #e1e3ef;border-radius:22px;padding:24px;margin-top:16px}
+button{cursor:pointer;font:inherit;color:inherit;border:none}
+#road{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;margin-top:16px}
+#road button,#help,#close{background:#edf0f6;color:#59617a;font-weight:700;border-radius:12px;min-height:40px}
+#road .earned{background:#ece8ff;color:#5739d2}
+#road .current{background:#5940df;color:white}
+#road button:is(:hover,:focus-visible,.selected){outline:2px solid #816aff;outline-offset:2px}
+#hint{color:#563cc6;text-align:right;font-size:14px}
+#help,#close{width:40px;border-radius:50%;font-size:20px}
+#help{margin-left:auto}
+.avatar{width:62px;height:62px;border-radius:21px;background:linear-gradient(145deg,#292078,#6447fc);display:grid;place-items:center;position:relative;font-size:31px;color:white;font-weight:900;transform:rotate(-5deg)}
+.avatar:after{content:'✦';position:absolute;top:-7px;right:2px;color:#c4ff65;font-size:24px}
+section h2,dialog h2{margin:0}
+.sub{font-size:13px;color:#666c86;margin-top:4px}
+#skills{display:grid;grid-template-columns:1fr 1fr;gap:24px 36px;margin-top:26px}
+.skill{display:flex;align-items:center;justify-content:space-between;font-size:15px;gap:8px;font-weight:600}
+.skill b{white-space:nowrap;color:var(--ink);font-size:16px}
+.scale{display:flex;gap:4px;margin-top:9px}
+.scale span{flex:1;height:9px;border-radius:3px;background:#eceef5}
+.scale .on{background:var(--tone)}
+dialog{border:none;border-radius:24px;padding:26px;color:inherit;width:min(420px,92vw);line-height:1.55}
+dialog::backdrop{background:#13113680}
+dialog p{margin-bottom:0}
+.key{display:block;padding:7px 12px;border-radius:10px;margin-top:8px;font-weight:600}
+@media(max-width:700px){#road{grid-template-columns:repeat(6,1fr)}section,nav{padding:16px}#skills{grid-template-columns:1fr;gap:18px}nav .row{align-items:start;flex-direction:column;gap:6px}.avatar{width:48px;height:48px}section h2{font-size:21px}.sub{font-size:12px}}
 </style><main><header><span><i>π</i> Математика</span><small>МАТВЕЙ / ГВЭ-9</small></header>
 <article><svg viewBox="0 0 330 270" aria-hidden="true"><defs><linearGradient id="gold" x2="0.7" y2="1"><stop stop-color="#fffab6"/><stop offset="1" stop-color="#ffab23"/></linearGradient></defs>
 <g fill="none" stroke="#fff" opacity=".22"><circle cx="165" cy="135" r="118"/><circle cx="165" cy="135" r="100"/><ellipse cx="165" cy="135" rx="157" ry="48" transform="rotate(-23 165 135)"/></g>
 <path fill="#37289f" d="M165 43 245 88V186L165 234 85 186V88Z"/><path fill="url(#gold)" d="M165 30 245 78V174L165 222 85 174V78Z"/><path fill="#5432c2" stroke="#fff7ac" stroke-width="3" d="M165 47 230 86V166L165 205 100 166V86Z"/><path fill="#39209b" d="M165 47 100 166 165 205 230 166Z"/><path fill="#eba02b" d="M165 71 183 110 226 116 195 147 202 189 165 169 128 189 135 147 104 116 147 110Z"/><path fill="url(#gold)" d="M165 65 183 104 226 110 195 141 202 183 165 163 128 183 135 141 104 110 147 104Z"/><text id="rank" x="165" y="146" text-anchor="middle" font-size="46" font-weight="900" fill="#523399">1</text><path fill="#c6ff6e" d="M53 51l5 14 14 5-14 5-5 14-5-14-14-5 14-5zm215 113 6 18 18 6-18 6-6 18-6-18-18-6 18-6z"/><circle cx="275" cy="60" r="5" fill="#fff"/></svg>
 <small id="level"></small><h1 id="name"></h1><div class="meter"><div class="row"><b id="xp"></b><span id="goal"></span></div><div class="bar" id="bar"></div><small>+100 XP за каждое занятие</small></div></article>
+<nav aria-label="Уровни"><div class="row"><small>ПУТЬ ПО УРОВНЯМ</small><b id="hint" aria-live="polite"></b></div><div id="road"></div></nav>
+<section><div class="row"><div class="avatar" aria-hidden="true">М</div><div><h2>Матвей</h2><div class="sub">Сила навыков · <span id="ready"></span></div></div><button id="help" aria-label="Правила и шкала навыков" aria-haspopup="dialog">?</button></div>
+<div id="skills"></div></section>
+<dialog id="rules" aria-labelledby="heading"><div class="row"><h2 id="heading">Как это работает</h2><button id="close" aria-label="Закрыть">×</button></div>
+<p>За каждое занятие ты получаешь 100 XP. Четыре занятия открывают новый уровень. Наведи курсор или нажми на номер, чтобы увидеть звание.</p>
+<p>Сила навыка показывает, насколько уверенно ты решаешь задачи по теме. Её обновляет преподаватель после практики.</p>
+<b class="key" style="background:#ffe5e1;color:#993629">1–3 · Разбираем вместе</b>
+<b class="key" style="background:#ffefda;color:#924900">4–5 · Решаю с подсказкой</b>
+<b class="key" style="background:#fff6c4;color:#785b00">6–7 · Закрепляю</b>
+<b class="key" style="background:#daf8e8;color:#116343">8–10 · Знаю хорошо, тема готова</b>
+<p>Прочерк означает, что балл ещё не выставлен.</p></dialog>
 <h2>Мои занятия</h2><div id="list"></div><footer id="total"></footer></main>
 <script src="./progress.js"></script>
 <script>
 const n=lessons.filter(l=>l.done).length,r=Math.floor(n/4),p=n%4
 const put=(id,t)=>document.getElementById(id).textContent=t
-put('rank',r+1);put('level','УРОВЕНЬ '+(r+1));put('name',['Исследователь','Следопыт','Навигатор','Стратег','Знаток','Мастер','Эксперт','Виртуоз','Чемпион','Легенда','Профи','Магистр'][r]||'Магистр')
-put('xp',p*100+' / 400 XP');put('goal','До уровня '+(r+2)+' ещё '+(4-p)*100+' XP');put('total','Пройдено занятий · '+n+' из 44')
-document.getElementById('bar').innerHTML=Array.from({length:4},(_,i)=>'<span class="'+(i<p?'hit':'')+'"></span>').join('')
+put('rank',r+1);put('level','УРОВЕНЬ '+(r+1));const titles=['Исследователь','Следопыт','Навигатор','Стратег','Знаток','Мастер','Эксперт','Виртуоз','Чемпион','Легенда','Профи','Магистр']
+put('name',titles[r]||'Магистр')
+const el=id=>document.getElementById(id)
+const show=i=>put('hint',(i+1)+' · '+titles[i]+' · '+i*400+' XP')
+let selected=r
+titles.forEach((title,i)=>{
+ const b=document.createElement('button')
+ b.textContent=i+1
+ b.className=i===r?'current':i<r?'earned':''
+ if(i===r)b.setAttribute('aria-current','step')
+ b.setAttribute('aria-label','Уровень '+(i+1)+' · '+title+' · '+i*400+' XP')
+ b.onmouseenter=b.onfocus=()=>show(i)
+ b.onmouseleave=b.onblur=()=>show(selected)
+ b.onclick=()=>{el('road').querySelector('.selected')?.classList.remove('selected');b.classList.add('selected');selected=i;show(i)}
+ el('road').append(b)
+})
+show(r)
+el('help').onclick=()=>el('rules').showModal()
+el('close').onclick=()=>el('rules').close()
+const stats=Object.entries(typeof scores==='undefined'?Object.fromEntries(lessons[0].topics.map(t=>[t,null])):scores).sort((a,b)=>b[1]-a[1])
+put('ready','готово '+stats.filter(([,v])=>v>=8).length+' из '+stats.length)
+for(const [topic,v] of stats){
+ const box=document.createElement('div')
+ const [tone,ink]=v>=8?['#24bb80','#10754f']:v>=6?['#edc338','#856600']:v>=4?['#ff993e','#a34d00']:v?['#f3776a','#ae3933']:['#eceef5','#666c86']
+ box.style.setProperty('--tone',tone);box.style.setProperty('--ink',ink)
+ box.innerHTML='<div class="skill"><span></span><b>'+(v||'—')+' / 10</b></div><div class="scale" aria-hidden="true">'+Array.from({length:10},(_,i)=>'<span class="'+(i<v?'on':'')+'"></span>').join('')+'</div>'
+ box.querySelector('span').textContent=topic
+ el('skills').append(box)
+}
+put('xp',p*100+' / 400 XP');put('goal','До уровня '+(r+2)+' ещё '+(4-p)*100+' XP');if(r>=titles.length-1){put('goal','Высший уровень');put('xp',n*100+' XP')}put('total','Пройдено занятий · '+n+' из 44')
+document.getElementById('bar').innerHTML=Array.from({length:4},(_,i)=>'<span class="'+(i<p||r>=titles.length-1?'hit':'')+'"></span>').join('')
 document.getElementById('list').innerHTML=lessons.map(({done,topics},i)=>'<details '+(i>=n-1?'open':'')+'><summary><strong>Занятие '+String(i+1).padStart(2,'0')+'</strong><span class="badge '+(done?'':'next')+'">'+(done?'✓ Пройдено':'Впереди')+'</span></summary><div class="topics">'+topics.map((t,j)=>'<div class="topic"><b aria-hidden="true">'+(done?['½','±','|x|','=','√','x²','↗','⌖'][j]:['½','x','⌖','↗'][j] || '•')+'</b>'+t+'</div>').join('')+'</div></details>').join('')
 </script></html>
