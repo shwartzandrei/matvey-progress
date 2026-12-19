@@ -17,7 +17,7 @@ button{cursor:pointer;font:inherit;color:inherit;border:none}
 .avatar:after{content:'✦';position:absolute;top:-7px;right:2px;color:#c4ff65;font-size:24px}
 section h2,dialog h2{margin:0}
 .sub{font-size:13px;color:#666c86;margin-top:4px}
-#skills{display:grid;grid-template-columns:1fr 1fr;gap:24px 36px;margin-top:26px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px 36px;margin-top:26px}
 .skill{display:flex;align-items:center;justify-content:space-between;font-size:15px;gap:8px;font-weight:600}
 .skill b{white-space:nowrap;color:var(--ink);font-size:16px}
 .scale{display:flex;gap:4px;margin-top:9px}
@@ -27,10 +27,10 @@ dialog{border:none;border-radius:24px;padding:26px;color:inherit;width:min(420px
 dialog::backdrop{background:#13113680}
 dialog p{margin-bottom:0}
 .key{display:block;padding:7px 12px;border-radius:10px;margin-top:8px;font-weight:600}
-@media(max-width:700px){#road{grid-template-columns:repeat(6,1fr)}section,nav{padding:16px}#skills{grid-template-columns:1fr;gap:18px}nav .row{align-items:start;flex-direction:column;gap:6px}.avatar{width:48px;height:48px}section h2{font-size:21px}.sub{font-size:12px}}
+@media(max-width:700px){#road{grid-template-columns:repeat(6,1fr)}section,nav{padding:16px}.grid{grid-template-columns:1fr;gap:18px}nav .row{align-items:start;flex-direction:column;gap:6px}.avatar{width:48px;height:48px}section h2{font-size:21px}.sub{font-size:12px}}
 a{color:#5138c7;text-decoration:none;font-weight:700}.user{display:flex;align-items:center;gap:12px;padding:5px 10px;border-radius:16px}.user:hover{background:#e8e5fc}.user .avatar{width:42px;height:42px;font-size:22px;border-radius:14px}.user small{display:block;color:#5940df;font-size:11px;letter-spacing:0}.skill{line-height:1.4}.note{font-size:14px;color:#565c7e;margin-top:22px}
-</style><main><header><a href="../index.html">← К занятиям</a><small>МОЙ ПРОФИЛЬ</small></header><section><div class="row"><div class="avatar" aria-hidden="true">М</div><div><h2>Матвей</h2><div class="sub">Сила навыков · <span id="ready"></span></div></div><button id="help" aria-label="Правила и шкала навыков" aria-haspopup="dialog">?</button></div>
-<div id="skills"></div><div class="note" id="note"></div></section>
+h3{margin:28px 0 0;padding-top:20px;border-top:1px solid #eceef5;font-size:20px;letter-spacing:-.03em}.grid{margin-top:18px}.grid:empty{display:none}#pending{margin-top:12px;line-height:1.55}</style><main><header><a href="../index.html">← К занятиям</a><small>МОЙ ПРОФИЛЬ</small></header><section><div class="row"><div class="avatar" aria-hidden="true">М</div><div><h2>Матвей</h2><div class="sub">Сила навыков · <span id="ready"></span></div></div><button id="help" aria-label="Правила и шкала навыков" aria-haspopup="dialog">?</button></div>
+<h3>Алгебра</h3><div class="grid" id="skills"></div><h3>Геометрия</h3><div class="grid" id="geometry"></div><div class="sub" id="pending">Углы, треугольники и теорема Пифагора — впереди. Баллы появятся после проверки.</div><div class="note" id="note"></div></section>
 <dialog id="rules" aria-labelledby="heading"><div class="row"><h2 id="heading">Как это работает</h2><button id="close" aria-label="Закрыть">×</button></div>
 <p>За каждое занятие ты получаешь 100 XP. Четыре занятия открывают новый уровень. Наведи курсор или нажми на номер, чтобы увидеть звание.</p>
 <p>Сила навыка показывает, насколько уверенно ты решаешь задачи по теме. Её обновляет преподаватель после практики.</p>
@@ -54,7 +54,9 @@ for(const [topic,v] of stats){
  box.style.setProperty('--tone',tone);box.style.setProperty('--ink',ink)
  box.innerHTML='<div class="skill"><span></span><b>'+(v||'—')+' / 10</b></div><div class="scale" aria-hidden="true">'+Array.from({length:10},(_,i)=>'<span class="'+(i<v?'on':'')+'"></span>').join('')+'</div>'
  box.querySelector('span').textContent=topic
- el('skills').append(box)
+ const geometry=/угол|угл|треугольник|пифагор|окружност|площад|периметр|геометр|тригонометр|четырёхугольник|параллелограмм|трапец|ромб|прямоугольник|подоби[ея]|многоугольник/i.test(topic)
+ el(geometry?'geometry':'skills').append(box)
+ if(geometry)el('pending').hidden=true
 }
 
 if(!stats.some(([,v])=>v!=null)){
