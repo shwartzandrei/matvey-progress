@@ -26,3 +26,27 @@ const geometryGroups = [
  ['Параллельные прямые',4,{'Накрест лежащие углы':null,'Соответственные углы':null,'Внутренние односторонние углы':null}],
  ['Высота, медиана, биссектриса',null,{'Высота':4,'Медиана':2,'Биссектриса':5}]
 ]
+
+// Постоянный журнал. Добавлять освоенные темы при первом достижении 8/10.
+// Не удалять при снижении баллов. Разделы добавлять после самостоятельной работы.
+const rewards={
+ topics:['Линейные уравнения'],
+ sections:[],
+ examPassed:false
+}
+const sectionNames=['Числа и дроби','Степени и корни','Уравнения','Функции и графики','Неравенства','Проценты и текстовые задачи','Вероятность и статистика','Углы и треугольники','Четырёхугольники и площади','Окружность и круг']
+const thresholds=[0,400,1000,1800,2800,4000,5400,7000,9000,11500,14500,18000]
+function experience(events,ledger){
+ let streak=0,series=0,count=0
+ for(const event of events){
+  if(event.breakStreak)streak=0
+  if(!event.done)continue
+  count++
+  if(++streak===5){series++;streak=0}
+ }
+ const amounts=[count*100,series*150,new Set(ledger.topics).size*200,new Set(ledger.sections.filter(s=>sectionNames.includes(s))).size*500,ledger.examPassed?1000:0]
+ const xp=amounts.reduce((sum,v)=>sum+v,0)
+ const level=thresholds.filter(t=>t<=xp).length
+ return {xp,level,amounts,streak}
+}
+const earnedXP=experience(lessons,rewards)
