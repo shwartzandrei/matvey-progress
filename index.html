@@ -28,22 +28,13 @@ dialog::backdrop{background:#13113680}
 dialog p{margin-bottom:0}
 .key{display:block;padding:7px 12px;border-radius:10px;margin-top:8px;font-weight:600}
 @media(max-width:700px){#road{grid-template-columns:repeat(6,1fr)}section,nav{padding:16px}#skills{grid-template-columns:1fr;gap:18px}nav .row{align-items:start;flex-direction:column;gap:6px}.avatar{width:48px;height:48px}section h2{font-size:21px}.sub{font-size:12px}}
-</style><main><header><span><i>π</i> Математика</span><small>МАТВЕЙ / ГВЭ-9</small></header>
+a{color:#5138c7;text-decoration:none;font-weight:700}.user{display:flex;align-items:center;gap:12px;padding:5px 10px;border-radius:16px}.user:hover{background:#e8e5fc}.user .avatar{width:42px;height:42px;font-size:22px;border-radius:14px}.user small{display:block;color:#5940df;font-size:11px;letter-spacing:0}.skill{line-height:1.4}.note{font-size:14px;color:#565c7e;margin-top:22px}
+</style><main><header><span><i>π</i> Математика</span><a class="user" href="./profile/index.html" aria-label="Открыть профиль Матвея"><span class="avatar" aria-hidden="true">М</span><span>Матвей<small>Профиль →</small></span></a></header>
 <article><svg viewBox="0 0 330 270" aria-hidden="true"><defs><linearGradient id="gold" x2="0.7" y2="1"><stop stop-color="#fffab6"/><stop offset="1" stop-color="#ffab23"/></linearGradient></defs>
 <g fill="none" stroke="#fff" opacity=".22"><circle cx="165" cy="135" r="118"/><circle cx="165" cy="135" r="100"/><ellipse cx="165" cy="135" rx="157" ry="48" transform="rotate(-23 165 135)"/></g>
 <path fill="#37289f" d="M165 43 245 88V186L165 234 85 186V88Z"/><path fill="url(#gold)" d="M165 30 245 78V174L165 222 85 174V78Z"/><path fill="#5432c2" stroke="#fff7ac" stroke-width="3" d="M165 47 230 86V166L165 205 100 166V86Z"/><path fill="#39209b" d="M165 47 100 166 165 205 230 166Z"/><path fill="#eba02b" d="M165 71 183 110 226 116 195 147 202 189 165 169 128 189 135 147 104 116 147 110Z"/><path fill="url(#gold)" d="M165 65 183 104 226 110 195 141 202 183 165 163 128 183 135 141 104 110 147 104Z"/><text id="rank" x="165" y="146" text-anchor="middle" font-size="46" font-weight="900" fill="#523399">1</text><path fill="#c6ff6e" d="M53 51l5 14 14 5-14 5-5 14-5-14-14-5 14-5zm215 113 6 18 18 6-18 6-6 18-6-18-18-6 18-6z"/><circle cx="275" cy="60" r="5" fill="#fff"/></svg>
 <small id="level"></small><h1 id="name"></h1><div class="meter"><div class="row"><b id="xp"></b><span id="goal"></span></div><div class="bar" id="bar"></div><small>+100 XP за каждое занятие</small></div></article>
 <nav aria-label="Уровни"><div class="row"><small>ПУТЬ ПО УРОВНЯМ</small><b id="hint" aria-live="polite"></b></div><div id="road"></div></nav>
-<section><div class="row"><div class="avatar" aria-hidden="true">М</div><div><h2>Матвей</h2><div class="sub">Сила навыков · <span id="ready"></span></div></div><button id="help" aria-label="Правила и шкала навыков" aria-haspopup="dialog">?</button></div>
-<div id="skills"></div></section>
-<dialog id="rules" aria-labelledby="heading"><div class="row"><h2 id="heading">Как это работает</h2><button id="close" aria-label="Закрыть">×</button></div>
-<p>За каждое занятие ты получаешь 100 XP. Четыре занятия открывают новый уровень. Наведи курсор или нажми на номер, чтобы увидеть звание.</p>
-<p>Сила навыка показывает, насколько уверенно ты решаешь задачи по теме. Её обновляет преподаватель после практики.</p>
-<b class="key" style="background:#ffe5e1;color:#993629">1–3 · Разбираем вместе</b>
-<b class="key" style="background:#ffefda;color:#924900">4–5 · Решаю с подсказкой</b>
-<b class="key" style="background:#fff6c4;color:#785b00">6–7 · Закрепляю</b>
-<b class="key" style="background:#daf8e8;color:#116343">8–10 · Знаю хорошо, тема готова</b>
-<p>Прочерк означает, что балл ещё не выставлен.</p></dialog>
 <h2>Мои занятия</h2><div id="list"></div><footer id="total"></footer></main>
 <script src="./progress.js"></script>
 <script>
@@ -66,18 +57,6 @@ titles.forEach((title,i)=>{
  el('road').append(b)
 })
 show(r)
-el('help').onclick=()=>el('rules').showModal()
-el('close').onclick=()=>el('rules').close()
-const stats=Object.entries(typeof scores==='undefined'?Object.fromEntries(lessons[0].topics.map(t=>[t,null])):scores).sort((a,b)=>b[1]-a[1])
-put('ready','готово '+stats.filter(([,v])=>v>=8).length+' из '+stats.length)
-for(const [topic,v] of stats){
- const box=document.createElement('div')
- const [tone,ink]=v>=8?['#24bb80','#10754f']:v>=6?['#edc338','#856600']:v>=4?['#ff993e','#a34d00']:v?['#f3776a','#ae3933']:['#eceef5','#666c86']
- box.style.setProperty('--tone',tone);box.style.setProperty('--ink',ink)
- box.innerHTML='<div class="skill"><span></span><b>'+(v||'—')+' / 10</b></div><div class="scale" aria-hidden="true">'+Array.from({length:10},(_,i)=>'<span class="'+(i<v?'on':'')+'"></span>').join('')+'</div>'
- box.querySelector('span').textContent=topic
- el('skills').append(box)
-}
 put('xp',p*100+' / 400 XP');put('goal','До уровня '+(r+2)+' ещё '+(4-p)*100+' XP');if(r>=titles.length-1){put('goal','Высший уровень');put('xp',n*100+' XP')}put('total','Пройдено занятий · '+n+' из 44')
 document.getElementById('bar').innerHTML=Array.from({length:4},(_,i)=>'<span class="'+(i<p||r>=titles.length-1?'hit':'')+'"></span>').join('')
 document.getElementById('list').innerHTML=lessons.map(({done,topics},i)=>'<details '+(i>=n-1?'open':'')+'><summary><strong>Занятие '+String(i+1).padStart(2,'0')+'</strong><span class="badge '+(done?'':'next')+'">'+(done?'✓ Пройдено':'Впереди')+'</span></summary><div class="topics">'+topics.map((t,j)=>'<div class="topic"><b aria-hidden="true">'+(done?['½','±','|x|','=','√','x²','↗','⌖'][j]:['½','x','⌖','↗'][j] || '•')+'</b>'+t+'</div>').join('')+'</div></details>').join('')
