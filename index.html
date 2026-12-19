@@ -30,10 +30,12 @@ dialog p{margin-bottom:0}
 @media(max-width:700px){#road{grid-template-columns:repeat(6,1fr)}section,nav{padding:16px}#skills{grid-template-columns:1fr;gap:18px}nav .row{align-items:start;flex-direction:column;gap:6px}.avatar{width:48px;height:48px}section h2{font-size:21px}.sub{font-size:12px}}
 a{color:#5138c7;text-decoration:none;font-weight:700}.user{display:flex;align-items:center;gap:12px;padding:5px 10px;border-radius:16px}.user:hover{background:#e8e5fc}.user .avatar{width:42px;height:42px;font-size:22px;border-radius:14px}.user small{display:block;color:#5940df;font-size:11px;letter-spacing:0}.skill{line-height:1.4}.note{font-size:14px;color:#565c7e;margin-top:22px}
 .lessonName{display:block;color:#575e7b;font-size:14px;font-weight:550;margin-top:5px;line-height:1.35}.badge{white-space:nowrap}summary strong{min-width:0}.agenda{padding:0 24px 18px}.intro{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid #e8eaf4;color:#646983;font-size:13px;font-weight:600}.intro span:first-child{color:#4934c2;font-weight:750}.agenda ol{padding:0;margin:0;list-style:none}.agenda li{display:grid;grid-template-columns:68px 42px 1fr;gap:16px;position:relative;padding:11px 0 15px;align-items:start;--shade:#efecff;--fg:#533cc5}.agenda li:not(:last-child):before{content:'';position:absolute;left:104px;width:2px;top:52px;bottom:-12px;background:#dcd8f7}.agenda .symbol{z-index:1;display:grid;place-items:center;background:var(--shade);color:var(--fg);font:bold 23px system-ui;border-radius:14px;height:42px;box-shadow:0 0 0 4px white}.agenda .mins{background:#f3f4fa;color:#505773;border-radius:8px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;text-align:center;padding:5px 0;margin-top:7px}.agenda h3{margin:0;font-size:17px;line-height:1.35;letter-spacing:-.02em}.agenda p{margin:5px 0 0;color:#575e78;line-height:1.45;font-size:15px}.agenda p span{font-size:12px;color:var(--fg);font-weight:750;background:var(--shade);padding:2px 6px;border-radius:5px;margin-right:4px}.agenda .rest{--shade:#fff0d6;--fg:#924d0a}.agenda .rest h3{color:var(--fg)}.agenda .end{--shade:#def8ed;--fg:#09664c}.agenda li:nth-child(5),.agenda li:nth-child(7),.agenda li:nth-child(8),.agenda li:nth-child(9){--shade:#e3efff;--fg:#2455ba}
-@media(max-width:600px){.agenda{padding:0 13px 10px}.agenda li{grid-template-columns:50px 1fr;gap:12px;padding-bottom:24px}.agenda .symbol{grid-column:1;grid-row:1;width:36px;height:36px;justify-self:center;font-size:19px}.agenda .mins{position:absolute;top:34px;width:54px;left:-2px;z-index:2;font-size:11px}.agenda li:not(:last-child):before{left:24px;top:48px}.agenda h3{font-size:16px}.agenda p{font-size:14px}}#xpHelp{position:absolute;top:12px;right:12px;border:1px solid #ffffff73;background:#392298;color:white;border-radius:50%;width:40px;height:40px;font:bold 22px system-ui;animation:breathe 3s ease-in-out infinite}
+@media(max-width:600px){.agenda{padding:0 13px 10px}.agenda li{grid-template-columns:50px 1fr;gap:12px;padding-bottom:24px}.agenda .symbol{grid-column:1;grid-row:1;width:36px;height:36px;justify-self:center;font-size:19px}.agenda .mins{position:absolute;top:34px;width:54px;left:-2px;z-index:2;font-size:11px}.agenda li:not(:last-child):before{left:24px;top:48px}.agenda h3{font-size:16px}.agenda p{font-size:14px}}#xpHelp{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:8px 11px;background:#ffffff1a;border:1px solid #ffffff50;color:white;font:600 13px system-ui}
+#xpHelp span{font:bold 12px/16px system-ui;width:18px;height:18px;border:1px solid currentColor;border-radius:50%;animation:breathe 3s ease-in-out infinite}
+#xpHelp:is(:hover,:focus,[aria-expanded=true]) span{animation-play-state:paused}
 @keyframes breathe{50%{transform:rotate(9deg);box-shadow:0 0 0 6px #ffffff25}}
 #xpHelp:is(:hover,:focus,[aria-expanded=true]){animation-play-state:paused;background:#caff80;color:#30248e}
-@media(prefers-reduced-motion:reduce){#xpHelp{animation:none}}
+@media(prefers-reduced-motion:reduce){#xpHelp span{animation:none}}
 #xpPanel{position:fixed;z-index:100;max-height:85dvh;width:min(410px,94vw);overflow:auto;background:white;border:1px solid #dedbf5;box-shadow:0 16px 70px #17134940;border-radius:22px;padding:20px;font-size:14px;line-height:1.45}
 #xpPanel h2{margin:0;font-size:21px}#xpPanel button{border-radius:11px;padding:8px 12px;background:#f1effc;font-weight:650}#xpPanel button[aria-pressed=true]{background:#5339cd;color:white}
 #xpPanel .tabs{display:flex;gap:8px;margin:12px 0}
@@ -41,33 +43,118 @@ a{color:#5138c7;text-decoration:none;font-weight:700}.user{display:flex;align-it
 .prize b{white-space:nowrap;color:#5033bb;background:#efedff;border-radius:12px;padding:4px 8px;font-size:13px}.prize em{display:block;color:#60667e;font-size:13px;font-style:normal}.prize.now b{background:#d7ff9f;color:#28531a}
 #bar{background:#ffffff42;border-radius:8px;overflow:hidden}#bar span{flex:none}
 .meter .row{flex-wrap:wrap;gap:5px}#goal{font-size:13px}
-@media(max-width:620px){article>svg{top:41%;width:32%}#xpHelp{width:34px;height:34px;top:6px;right:7px}}
+@media(max-width:620px){article>svg{top:41%;width:32%}}
+#xp{font-size:clamp(20px,3vw,26px);font-weight:800;letter-spacing:-.04em}
+#target{color:#e2defe;font-weight:500;font-size:14px}
+#goal{font-size:14px;font-weight:550;line-height:1.45;color:#f2efff}
+#bar{position:relative;display:block;margin:16px 0 14px;height:10px;background:#ffffff38;overflow:visible}
+#bar .hit{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#85efb5,#ceff73)}
+#bar:before,#bar:after{content:'';position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:#caff80}
+#bar:before{left:0;width:10px;height:10px}
+#bar:after{left:var(--pct);width:13px;height:13px;border:3px solid white;box-shadow:0 0 0 5px #cbff852f,0 2px 6px #29167170}
+#road .earned{background:#d9f9e9;color:#086442;border:1px solid #a1e5c7}
+#road button.earned{font-size:21px;font-weight:800}
+#road button{position:relative;padding:0;min-width:0;font-size:15px}
+#road .current{background:#5738d6;color:white;box-shadow:0 0 0 3px #e1dcff}
+
+#road{margin:19px 0 2px;row-gap:12px}
+#road button.selected:not(.current){outline:2px solid #7366b4}
+@media(max-width:760px){#road{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:620px){article>svg{top:26%;width:31%;right:0}.meter{margin-top:32px}#xpHelp{padding:8px}#target{font-size:12px}#goal{font-size:13px}}
+article{background:radial-gradient(ellipse at 86% 105%,#866bfd,transparent 58%),linear-gradient(112deg,#30248e,#5942d6 70%,#5747c9)}
+article .scout{width:42%;height:88%;right:0;top:56%;pointer-events:none}
+#xpHelp{position:absolute;top:16px;right:18px;background-color:#382495aa}
+#xpHelp:is(:hover,:focus,[aria-expanded=true]){background:#caff80}
+
+
+@media(max-width:620px){article .scout{width:36%;height:95px;top:96px;right:-1%}#xpHelp{top:11px;right:13px}article h1{margin-top:24px}.meter{margin-top:42px;width:100%}#bar{margin-top:12px}}
+@media(max-width:370px){article .scout{width:30%;top:92px}article h1{font-size:23px}}
 </style><main><header><span><i>π</i> Математика</span><a class="user" href="./profile/index.html" aria-label="Открыть профиль Матвея"><span class="avatar" aria-hidden="true">М</span><span>Матвей<small>Профиль →</small></span></a></header>
 <aside hidden id="xpPanel" role="dialog" aria-labelledby="xpTitle">
 <div class="row"><h2 id="xpTitle">Как заработать XP</h2><button id="xpClose" aria-label="Закрыть">×</button></div>
 <div class="tabs"><button id="prizes" aria-pressed="true">Награды</button><button id="levels" aria-pressed="false">Уровни</button></div>
 <div id="prizeList"></div><div hidden id="levelList"></div></aside>
-<article><button id="xpHelp" aria-label="Правила XP" aria-haspopup="dialog" aria-controls="xpPanel" aria-expanded="false">?</button><svg viewBox="0 0 330 270" aria-hidden="true"><defs><linearGradient id="gold" x2="0.7" y2="1"><stop stop-color="#fffab6"/><stop offset="1" stop-color="#ffab23"/></linearGradient></defs>
-<g fill="none" stroke="#fff" opacity=".22"><circle cx="165" cy="135" r="118"/><circle cx="165" cy="135" r="100"/><ellipse cx="165" cy="135" rx="157" ry="48" transform="rotate(-23 165 135)"/></g>
-<path fill="#37289f" d="M165 43 245 88V186L165 234 85 186V88Z"/><path fill="url(#gold)" d="M165 30 245 78V174L165 222 85 174V78Z"/><path fill="#5432c2" stroke="#fff7ac" stroke-width="3" d="M165 47 230 86V166L165 205 100 166V86Z"/><path fill="#39209b" d="M165 47 100 166 165 205 230 166Z"/><path fill="#eba02b" d="M165 71 183 110 226 116 195 147 202 189 165 169 128 189 135 147 104 116 147 110Z"/><path fill="url(#gold)" d="M165 65 183 104 226 110 195 141 202 183 165 163 128 183 135 141 104 110 147 104Z"/><text id="rank" x="165" y="146" text-anchor="middle" font-size="46" font-weight="900" fill="#523399">1</text><path fill="#c6ff6e" d="M53 51l5 14 14 5-14 5-5 14-5-14-14-5 14-5zm215 113 6 18 18 6-18 6-6 18-6-18-18-6 18-6z"/><circle cx="275" cy="60" r="5" fill="#fff"/></svg>
-<small id="level"></small><h1 id="name"></h1><div class="meter"><div class="row"><b id="xp"></b><span id="goal"></span></div><div class="bar" id="bar"></div><small id="series"></small></div></article>
+<article><svg class="scout" id="scout" viewBox="0 0 360 260" role="img" aria-label="Лисёнок-следопыт с лупой и учебником" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="fur" x2="0" y2="1"><stop stop-color="#ffbf52"/><stop offset="1" stop-color="#f16a31"/></linearGradient>
+<linearGradient id="hat" x2=".3" y2="1"><stop stop-color="#92e5a2"/><stop offset="1" stop-color="#269987"/></linearGradient>
+<linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fffef0"/><stop offset="1" stop-color="#ffe4a8"/></linearGradient>
+<g id="paw" fill="#fff3cd"><path d="M-8 3Q0-10 8 3Q13 14 0 10Q-13 14-8 3"/><ellipse cx="-10" cy="-4" rx="3" ry="4"/><ellipse cy="-9" rx="3.5" ry="5"/><ellipse cx="10" cy="-4" rx="3" ry="4"/></g>
+</defs>
+<ellipse cx="178" cy="236" rx="129" ry="14" fill="#221160" opacity=".34"/>
+<g id="tracks" opacity=".43"><use href="#paw" transform="translate(48 125) rotate(26) scale(.66)"/><use href="#paw" transform="translate(51 85) rotate(39) scale(.85)"/><use href="#paw" transform="translate(83 66) rotate(55)"/></g>
+<g stroke="#321e57" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path fill="url(#fur)" d="M151 220Q37 255 29 148Q50 166 75 158Q110 148 151 220Z"/>
+<path fill="#fff4d5" d="M29 148Q50 166 75 158L62 177L80 178L61 196L73 202L59 214Q35 198 29 148Z"/>
+<path fill="#358e77" d="M99 201Q104 129 173 132Q245 125 246 208Z"/>
+<path fill="#ffc340" d="M128 138L108 169L159 165L177 191L217 147Z"/>
+<path fill="url(#fur)" d="M108 87Q91 54 100 19Q108 8 148 47Q177 35 210 49Q255 9 259 29Q265 60 246 97L259 118L248 119L254 130Q228 161 176 163Q125 163 97 130L104 126L90 119Z"/>
+<path fill="#a74546" stroke="none" d="M113 70L108 32Q135 49 136 59ZM225 61L250 39L244 81Z"/>
+<path fill="#fff1d2" stroke="none" d="M100 121Q130 98 174 126Q213 98 247 122L241 123L248 130Q217 161 174 160Q123 157 103 131L111 125Z"/>
+<path fill="#33214c" d="M167 124Q175 120 184 124Q177 138 167 124Z"/>
+<path fill="none" stroke-width="2.8" d="M176 131Q168 143 159 135M176 131Q183 142 191 135"/>
+<g fill="#302047" stroke="none"><ellipse cx="209" cy="105" rx="7" ry="10"/><ellipse cx="140" cy="105" rx="8" ry="11"/><circle fill="white" cx="211" cy="101" r="2.5"/><circle fill="white" cx="142" cy="101" r="3"/></g>
+<path stroke="#b04629" d="M129 88L143 85M203 85Q211 82 217 90"/>
+<g id="cap" transform="rotate(6 180 56)">
+<path fill="url(#hat)" d="M115 67Q116 18 174 16Q225 14 235 67Z"/>
+<path stroke="#176c67" stroke-width="2" fill="none" d="M174 18Q145 37 151 65M174 18Q204 34 202 63"/>
+<path fill="#45b599" d="M117 62Q168 49 231 61Q255 68 245 75Q216 86 166 72Z"/>
+<path fill="#ffda68" stroke-width="2.5" d="M174 27L190 51H158Z"/>
+</g>
+<g id="lens"><path stroke-width="15" d="M113 132L87 164"/><path stroke="#ffba48" stroke-width="7" d="M113 132L87 164"/>
+<circle cx="139" cy="105" r="35" fill="#93edfa" fill-opacity=".29" stroke-width="10"/><circle cx="139" cy="105" r="35" fill="none" stroke="#ffe182" stroke-width="5"/>
+<path stroke="white" fill="none" d="M116 101Q117 87 132 82"/></g>
+<path fill="#fff0cb" d="M111 160Q90 126 78 151Q68 174 98 181Z"/>
+<path fill="#3ec1a3" d="M83 171L173 188L273 171L258 232L185 244H167L94 232Z"/>
+<path fill="#f3bf80" stroke-width="3" d="M89 164L174 181L266 164L255 224L176 238L98 224Z"/>
+<path fill="url(#paper)" stroke-width="3" d="M176 181Q151 157 91 158L103 215Q147 213 176 235Q211 212 251 215L263 158Q205 157 176 181Z"/>
+<path stroke="#d39b62" stroke-width="3" d="M176 185V230"/>
+<path fill="#ff725d" stroke-width="2" d="M213 216L210 243L221 236L228 241L230 213Z"/>
+<path stroke="#6b64ad" stroke-width="3" fill="none" d="M118 201L116 172L152 205Z M118 194L125 195L125 201"/>
+<g stroke="#9382b6" stroke-width="3"><path d="M197 188L213 183M195 198L209 194M235 174L247 172M235 184L245 182"/></g>
+<path fill="#fff0ca" d="M250 186Q263 173 274 192Q285 214 252 221Q238 222 239 207Q233 197 250 186Z"/>
+<path stroke="#b97b60" stroke-width="2" d="M239 207L248 203M244 216L252 211"/>
+</g>
+<g id="insignia" transform="translate(223 190)"><circle r="13" fill="#5c43bb"/><use href="#paw" transform="scale(.68)"/></g>
+<g id="gear" transform="translate(57 95)" stroke="#321e57" stroke-width="4" stroke-linejoin="round" fill="#ffda68"></g></svg>
+<small id="level"></small><h1 id="name"></h1><div class="meter"><div class="row"><div><b id="xp"></b> <span id="target"></span></div><button id="xpHelp" aria-label="Правила XP" aria-haspopup="dialog" aria-controls="xpPanel" aria-expanded="false"><span aria-hidden="true">?</span> Правила</button></div><div class="bar" id="bar" role="progressbar" aria-label="Общий опыт" aria-valuemin="0"></div><div id="goal"></div></div></article>
 <nav aria-label="Уровни"><div class="row"><small>ПУТЬ ПО УРОВНЯМ</small><b id="hint" aria-live="polite"></b></div><div id="road"></div></nav>
 <h2>Мои занятия</h2><div id="list"></div><footer id="total"></footer></main>
 <script src="./progress.js?v=xp01"></script>
 <script>
 const n=lessons.filter(l=>l.done).length,r=earnedXP.level-1,xp=earnedXP.xp
 const put=(id,t)=>document.getElementById(id).textContent=t
-put('rank',r+1);put('level','УРОВЕНЬ '+(r+1));const titles=['Исследователь','Следопыт','Навигатор','Стратег','Знаток','Мастер','Эксперт','Виртуоз','Чемпион','Легенда','Профи','Магистр']
+put('level','УРОВЕНЬ '+(r+1));const titles=['Исследователь','Следопыт','Навигатор','Стратег','Знаток','Мастер','Эксперт','Виртуоз','Чемпион','Легенда','Профи','Магистр']
 put('name',titles[r]||'Магистр')
 const el=id=>document.getElementById(id)
-const show=i=>put('hint',(i+1)+' · '+titles[i]+' · '+thresholds[i]+' XP')
+function drawRank(i){
+ const symbols=[
+ '<path fill="#fff4cc" d="M-32-16l22-8 20 8 22-8v42l-22 8-20-8-22 8Z"/><path stroke="#db6456" d="M-19 0l11 11m0-11-11 11M0 5l19-14"/>',
+ '',
+ '<circle r="30" fill="#fdf2d4"/><path fill="#ef6652" d="M16-21L8 6-16 21-8-6Z"/>',
+ '<path d="M-23 23Q-23 5-6-4L-20 1-28-8-9-24-9-34Q25-21 20 23ZM-25 23H25V31H-25Z"/><circle cx="-8" cy="-14" r="2"/>',
+ '<path d="M-10 15C-10 3-24 2-24-12a24 24 0 1 1 48 0C24 2 10 3 10 15ZM-10 22H10M-6 29H6"/>',
+ '<path d="M-26 24L-16-7 12-29 28-14 6 14Z"/><path fill="#fff" d="M-26 24L-16-7 6 14Z"/>',
+ '<circle r="25" fill="#74dfba"/><path fill="none" stroke="white" stroke-width="7" d="M-13 0L-4 10 15-11"/>',
+ '<path d="M-30-10L-7-6 10-33 13-9 34-1 10 7-5 34-8 10Z"/>',
+ '<path d="M-21-19H-34Q-34 3-14 4M21-19H34Q34 3 14 4M-22-25H22Q22 9 0 11Q-22 9-22-25ZM0 11V25M-16 27H16"/>',
+ '<path fill="#ff9753" d="M0-36Q35-7 24 17C15 38-27 35-26 5L-15-17-10 0Q5-14 0-36Z"/><path d="M0-3Q21 25 0 26Q-18 25 0-3Z"/>',
+ '<path d="M-15-13V-24H15V-13M-32-13H32V25H-32ZM-32 1Q0 15 32 1"/><rect x="-6" y="1" width="12" height="12" fill="white"/>',
+ '<path d="M-23 0V17Q0 32 23 17V0M31-5V25"/><path fill="#5545bf" d="M-37-8L0-25 37-8 0 9Z"/>'
+ ]
+ for(const id of ['lens','tracks','insignia'])el(id).style.display=i===1?'':'none'
+ el('gear').innerHTML=symbols[i]
+ el('scout').setAttribute('aria-label','Лисёнок с учебником · '+titles[i])
+}
+drawRank(r)
+const show=i=>put('hint',(i<r?'Пройдено · ':i===r?'Сейчас · ':'')+titles[i]+' · '+thresholds[i].toLocaleString('ru-RU')+' XP')
 let selected=r
 titles.forEach((title,i)=>{
  const b=document.createElement('button')
- b.textContent=i+1
+ b.textContent=i<r?'✓':i+1
  b.className=i===r?'current':i<r?'earned':''
  if(i===r)b.setAttribute('aria-current','step')
- b.setAttribute('aria-label','Уровень '+(i+1)+' · '+title+' · '+thresholds[i]+' XP')
+ b.setAttribute('aria-label',(i<r?'Пройдено · ':i===r?'Текущий · ':'')+'Уровень '+(i+1)+' · '+title+' · '+thresholds[i]+' XP')
  b.onmouseenter=b.onfocus=()=>show(i)
  b.onmouseleave=b.onblur=()=>show(selected)
  b.onclick=()=>{el('road').querySelector('.selected')?.classList.remove('selected');b.classList.add('selected');selected=i;show(i)}
@@ -75,11 +162,16 @@ titles.forEach((title,i)=>{
 })
 show(r)
 const next=thresholds[r+1]
-put('xp',xp+' XP')
-put('goal',next?'До уровня '+(r+2)+' ещё '+(next-xp)+' XP':'Высший уровень')
-put('series','+100 XP за занятие · Серия '+earnedXP.streak+'/5')
+const fmtXP=value=>value.toLocaleString('ru-RU')
+put('xp',fmtXP(xp)+' XP')
+put('target',next?'из '+fmtXP(next):'')
+put('goal',next?'До звания «'+titles[r+1]+'» ещё '+fmtXP(next-xp)+' XP':'Все 12 уровней пройдены')
 put('total','Пройдено занятий · '+n+' из 44')
-el('bar').innerHTML='<span class="hit" style="width:'+(next?100*(xp-thresholds[r])/(next-thresholds[r]):100)+'%"></span>'
+const bar=el('bar'),pct=(next?100*xp/next:100)+'%'
+bar.style.setProperty('--pct',pct)
+bar.setAttribute('aria-valuemax',next||xp)
+bar.setAttribute('aria-valuenow',xp)
+bar.innerHTML='<span class="hit" style="width:'+pct+'"></span>'
 const help=el('xpHelp'),panel=el('xpPanel')
 const awards=[
  ['📚 Занятие','За каждое завершённое занятие',100],
@@ -102,7 +194,7 @@ function openXP(){
  clearTimeout(delay);panel.hidden=false;help.setAttribute('aria-expanded','true')
  const b=help.getBoundingClientRect()
  panel.style.left=Math.max(6,b.right-panel.offsetWidth)+'px'
- panel.style.top=Math.max(6,Math.min(innerHeight-panel.offsetHeight-10,b.bottom+4))+'px'
+ panel.style.top=(b.bottom+panel.offsetHeight+12<innerHeight?b.bottom+4:Math.max(6,innerHeight-panel.offsetHeight-10))+'px'
 }
 function leaveXP(){if(!pinned)delay=setTimeout(hideXP,300)}
 help.onpointerenter=e=>{if(e.pointerType==='mouse')openXP()}
