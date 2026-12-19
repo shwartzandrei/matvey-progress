@@ -29,7 +29,10 @@ dialog p{margin-bottom:0}
 .key{display:block;padding:7px 12px;border-radius:10px;margin-top:8px;font-weight:600}
 @media(max-width:700px){#road{grid-template-columns:repeat(6,1fr)}section,nav{padding:16px}.grid{grid-template-columns:1fr;gap:18px}nav .row{align-items:start;flex-direction:column;gap:6px}.avatar{width:48px;height:48px}section h2{font-size:21px}.sub{font-size:12px}}
 a{color:#5138c7;text-decoration:none;font-weight:700}.user{display:flex;align-items:center;gap:12px;padding:5px 10px;border-radius:16px}.user:hover{background:#e8e5fc}.user .avatar{width:42px;height:42px;font-size:22px;border-radius:14px}.user small{display:block;color:#5940df;font-size:11px;letter-spacing:0}.skill{line-height:1.4}.note{font-size:14px;color:#565c7e;margin-top:22px}
-h3{margin:28px 0 0;padding-top:20px;border-top:1px solid #eceef5;font-size:20px;letter-spacing:-.03em}.grid{margin-top:18px}.grid:empty{display:none}#pending{margin-top:12px;line-height:1.55}</style><main><header><a href="../index.html">← К занятиям</a><small>МОЙ ПРОФИЛЬ</small></header><section><div class="row"><div class="avatar" aria-hidden="true">М</div><div><h2>Матвей</h2><div class="sub">Сила навыков · <span id="ready"></span></div></div><button id="help" aria-label="Правила и шкала навыков" aria-haspopup="dialog">?</button></div>
+h3{margin:28px 0 0;padding-top:20px;border-top:1px solid #eceef5;font-size:20px;letter-spacing:-.03em}.grid{margin-top:18px}.grid:empty{display:none}#pending{margin-top:12px;line-height:1.55}.info{border-radius:50%;background:#efecff;color:#5033c7;font:bold 15px system-ui;width:26px;height:26px;margin-left:6px;vertical-align:middle}
+#tip{position:fixed;z-index:10;width:min(340px,92vw);padding:16px;background:#202443;color:white;border-radius:16px;box-shadow:0 12px 35px #18143338;font-size:14px;max-height:70vh;overflow:auto}
+#tip div{display:flex;justify-content:space-between;gap:12px;padding-top:9px}#tip b{white-space:nowrap;color:#c5ff84}
+</style><main><header><a href="../index.html">← К занятиям</a><small>МОЙ ПРОФИЛЬ</small></header><section><div class="row"><div class="avatar" aria-hidden="true">М</div><div><h2>Матвей</h2><div class="sub">Сила навыков · <span id="ready"></span></div></div><button id="help" aria-label="Правила и шкала навыков" aria-haspopup="dialog">?</button></div>
 <h3>Алгебра</h3><div class="grid" id="skills"></div><h3>Геометрия</h3><div class="grid" id="geometry"></div><div class="sub" id="pending">Углы, треугольники и теорема Пифагора — впереди. Баллы появятся после проверки.</div><div class="note" id="note"></div></section>
 <dialog id="rules" aria-labelledby="heading"><div class="row"><h2 id="heading">Как это работает</h2><button id="close" aria-label="Закрыть">×</button></div>
 <p>За каждое занятие ты получаешь 100 XP. Четыре занятия открывают новый уровень. Наведи курсор или нажми на номер, чтобы увидеть звание.</p>
@@ -38,15 +41,48 @@ h3{margin:28px 0 0;padding-top:20px;border-top:1px solid #eceef5;font-size:20px;
 <b class="key" style="background:#ffefda;color:#924900">4–5 · Решаю с подсказкой</b>
 <b class="key" style="background:#fff6c4;color:#785b00">6–7 · Закрепляю</b>
 <b class="key" style="background:#daf8e8;color:#116343">8–10 · Знаю хорошо, тема готова</b>
-<p>Первые баллы ориентировочные. Они могут измениться после самостоятельной работы.</p></dialog>
+<p>Баллы отражают работу на занятиях. Для группы используем округлённое среднее или оценку преподавателя. Зелёный цвет означает, что тема освоена.</p></dialog>
 </main>
-<script src="../progress.js?v=6b0486f"></script>
+<script src="../progress.js?v=lesson02"></script>
 <script>
 const put=(id,t)=>document.getElementById(id).textContent=t
 const el=id=>document.getElementById(id)
 el('help').onclick=()=>el('rules').showModal()
 el('close').onclick=()=>el('rules').close()
-const stats=Object.entries(typeof scores==='undefined'?Object.fromEntries(lessons[0].topics.map(t=>[t,null])):scores).sort((a,b)=>b[1]-a[1])
+const groups=new Map(geometryGroups.map(([name,manual,items])=>{
+ const vals=Object.values(items).filter(Number.isFinite)
+ return [name,{items,value:manual??Math.round(vals.reduce((a,b)=>a+b,0)/vals.length)}]
+}))
+const tip=document.createElement('div')
+tip.id='tip';tip.hidden=true;tip.setAttribute('role','tooltip');document.body.append(tip)
+let active,pinned,timer
+function hide(){clearTimeout(timer);tip.hidden=true;active=null;pinned=false}
+function leave(){if(!pinned)timer=setTimeout(hide,240)}
+tip.onmouseenter=()=>clearTimeout(timer);tip.onmouseleave=leave
+document.addEventListener('click',e=>{if(!e.target.closest('.info,#tip'))hide()})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()})
+window.addEventListener('resize',hide);window.addEventListener('scroll',hide)
+function info(box,name,items){
+ const b=document.createElement('button');b.className='info';b.textContent='?'
+ b.setAttribute('aria-label','Подробнее · '+name);b.setAttribute('aria-describedby','tip')
+ function open(){
+  clearTimeout(timer);if(active!==b)pinned=false
+  active=b;tip.textContent=name
+  for(const [label,score] of Object.entries(items)){
+   const row=document.createElement('div');row.textContent=label
+   if(score!=null){const v=document.createElement('b');v.textContent=score+'/10';row.append(v)}
+   tip.append(row)
+  }
+  tip.hidden=false
+  const r=b.getBoundingClientRect()
+  tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,r.left-18))+'px'
+  tip.style.top=Math.max(6,r.bottom+tip.offsetHeight+6<innerHeight?r.bottom+4:r.top-tip.offsetHeight-4)+'px'
+ }
+ b.onmouseenter=b.onfocus=open;b.onmouseleave=b.onblur=leave
+ b.onclick=()=>{if(active===b&&pinned)hide();else{open();pinned=true}}
+ box.querySelector('span').append(b)
+}
+const stats=Object.entries(typeof scores==='undefined'?Object.fromEntries(lessons[0].topics.map(t=>[t,null])):scores).concat([...groups].map(([name,g])=>[name,g.value])).sort((a,b)=>b[1]-a[1])
 put('ready','готово '+stats.filter(([,v])=>v>=8).length+' из '+stats.length)
 for(const [topic,v] of stats){
  const box=document.createElement('div')
@@ -54,14 +90,15 @@ for(const [topic,v] of stats){
  box.style.setProperty('--tone',tone);box.style.setProperty('--ink',ink)
  box.innerHTML='<div class="skill"><span></span><b>'+(v||'—')+' / 10</b></div><div class="scale" aria-hidden="true">'+Array.from({length:10},(_,i)=>'<span class="'+(i<v?'on':'')+'"></span>').join('')+'</div>'
  box.querySelector('span').textContent=topic
- const geometry=/угол|угл|треугольник|пифагор|окружност|площад|периметр|геометр|тригонометр|четырёхугольник|параллелограмм|трапец|ромб|прямоугольник|подоби[ея]|многоугольник/i.test(topic)
+ const geometry=groups.has(topic)
+ if(geometry)info(box,topic,groups.get(topic).items)
  el(geometry?'geometry':'skills').append(box)
  if(geometry)el('pending').hidden=true
 }
 
 if(!stats.some(([,v])=>v!=null)){
- put('ready','баллы загружаются')
+ put('ready','оценки скрыты')
  document.querySelectorAll('.scale,.skill b').forEach(e=>e.remove())
- put('note','Обнови страницу, чтобы получить последние баллы.')
-}else put('note','Предварительная оценка по первому занятию. Зелёный цвет означает готовность по теме.')
+ put('note','Здесь собраны темы занятий. Баллы доступны в закрытом профиле.')
+}else put('note','Оценки преподавателя по итогам занятий. Нажми ? рядом с темой геометрии, чтобы увидеть подробности.')
 </script></html>
