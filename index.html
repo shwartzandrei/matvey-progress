@@ -59,6 +59,6 @@ titles.forEach((title,i)=>{
 show(r)
 put('xp',p*100+' / 400 XP');put('goal','До уровня '+(r+2)+' ещё '+(4-p)*100+' XP');if(r>=titles.length-1){put('goal','Высший уровень');put('xp',n*100+' XP')}put('total','Пройдено занятий · '+n+' из 44')
 document.getElementById('bar').innerHTML=Array.from({length:4},(_,i)=>'<span class="'+(i<p||r>=titles.length-1?'hit':'')+'"></span>').join('')
-const headings=['Алгебра · Диагностика','Геометрия · Часть 1','Алгебра · Завершение диагностики','Геометрия · Часть 2']
+const headings=['Алгебра · Проверка знаний - 1','Геометрия · Проверка знаний - 1','Алгебра · Проверка знаний - 2','Проверка знаний - 2']
 document.getElementById('list').innerHTML=lessons.map(({done,topics},i)=>'<details '+(i===n-1||i===n?'open':'')+'><summary><strong>Занятие '+String(i+1).padStart(2,'0')+(headings[i]?'<span class="lessonName">'+headings[i]+'</span>':'')+'</strong><span class="badge '+(done?'':'next')+'">'+(done?'✓ Пройдено':'Впереди')+'</span></summary><div class="topics">'+topics.map((t,j)=>'<div class="topic"><b aria-hidden="true">'+([['½','±','|x|','=','√','x²','↗','⌖'],['△','∠','∥','△','⊥','S','○'],['x','<','=','%','↗','P'],['△','◇','○','▱','∼','✓']][i]?.[j] || '•')+'</b>'+t+'</div>').join('')+'</div></details>').join('')
 </script></html>
