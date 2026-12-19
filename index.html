@@ -30,36 +30,89 @@ dialog p{margin-bottom:0}
 @media(max-width:700px){#road{grid-template-columns:repeat(6,1fr)}section,nav{padding:16px}#skills{grid-template-columns:1fr;gap:18px}nav .row{align-items:start;flex-direction:column;gap:6px}.avatar{width:48px;height:48px}section h2{font-size:21px}.sub{font-size:12px}}
 a{color:#5138c7;text-decoration:none;font-weight:700}.user{display:flex;align-items:center;gap:12px;padding:5px 10px;border-radius:16px}.user:hover{background:#e8e5fc}.user .avatar{width:42px;height:42px;font-size:22px;border-radius:14px}.user small{display:block;color:#5940df;font-size:11px;letter-spacing:0}.skill{line-height:1.4}.note{font-size:14px;color:#565c7e;margin-top:22px}
 .lessonName{display:block;color:#575e7b;font-size:14px;font-weight:550;margin-top:5px;line-height:1.35}.badge{white-space:nowrap}summary strong{min-width:0}.agenda{padding:0 24px 18px}.intro{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid #e8eaf4;color:#646983;font-size:13px;font-weight:600}.intro span:first-child{color:#4934c2;font-weight:750}.agenda ol{padding:0;margin:0;list-style:none}.agenda li{display:grid;grid-template-columns:68px 42px 1fr;gap:16px;position:relative;padding:11px 0 15px;align-items:start;--shade:#efecff;--fg:#533cc5}.agenda li:not(:last-child):before{content:'';position:absolute;left:104px;width:2px;top:52px;bottom:-12px;background:#dcd8f7}.agenda .symbol{z-index:1;display:grid;place-items:center;background:var(--shade);color:var(--fg);font:bold 23px system-ui;border-radius:14px;height:42px;box-shadow:0 0 0 4px white}.agenda .mins{background:#f3f4fa;color:#505773;border-radius:8px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;text-align:center;padding:5px 0;margin-top:7px}.agenda h3{margin:0;font-size:17px;line-height:1.35;letter-spacing:-.02em}.agenda p{margin:5px 0 0;color:#575e78;line-height:1.45;font-size:15px}.agenda p span{font-size:12px;color:var(--fg);font-weight:750;background:var(--shade);padding:2px 6px;border-radius:5px;margin-right:4px}.agenda .rest{--shade:#fff0d6;--fg:#924d0a}.agenda .rest h3{color:var(--fg)}.agenda .end{--shade:#def8ed;--fg:#09664c}.agenda li:nth-child(5),.agenda li:nth-child(7),.agenda li:nth-child(8),.agenda li:nth-child(9){--shade:#e3efff;--fg:#2455ba}
-@media(max-width:600px){.agenda{padding:0 13px 10px}.agenda li{grid-template-columns:50px 1fr;gap:12px;padding-bottom:24px}.agenda .symbol{grid-column:1;grid-row:1;width:36px;height:36px;justify-self:center;font-size:19px}.agenda .mins{position:absolute;top:34px;width:54px;left:-2px;z-index:2;font-size:11px}.agenda li:not(:last-child):before{left:24px;top:48px}.agenda h3{font-size:16px}.agenda p{font-size:14px}}</style><main><header><span><i>π</i> Математика</span><a class="user" href="./profile/index.html" aria-label="Открыть профиль Матвея"><span class="avatar" aria-hidden="true">М</span><span>Матвей<small>Профиль →</small></span></a></header>
-<article><svg viewBox="0 0 330 270" aria-hidden="true"><defs><linearGradient id="gold" x2="0.7" y2="1"><stop stop-color="#fffab6"/><stop offset="1" stop-color="#ffab23"/></linearGradient></defs>
+@media(max-width:600px){.agenda{padding:0 13px 10px}.agenda li{grid-template-columns:50px 1fr;gap:12px;padding-bottom:24px}.agenda .symbol{grid-column:1;grid-row:1;width:36px;height:36px;justify-self:center;font-size:19px}.agenda .mins{position:absolute;top:34px;width:54px;left:-2px;z-index:2;font-size:11px}.agenda li:not(:last-child):before{left:24px;top:48px}.agenda h3{font-size:16px}.agenda p{font-size:14px}}#xpHelp{position:absolute;top:12px;right:12px;border:1px solid #ffffff73;background:#392298;color:white;border-radius:50%;width:40px;height:40px;font:bold 22px system-ui;animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{50%{transform:rotate(9deg);box-shadow:0 0 0 6px #ffffff25}}
+#xpHelp:is(:hover,:focus,[aria-expanded=true]){animation-play-state:paused;background:#caff80;color:#30248e}
+@media(prefers-reduced-motion:reduce){#xpHelp{animation:none}}
+#xpPanel{position:fixed;z-index:100;max-height:85dvh;width:min(410px,94vw);overflow:auto;background:white;border:1px solid #dedbf5;box-shadow:0 16px 70px #17134940;border-radius:22px;padding:20px;font-size:14px;line-height:1.45}
+#xpPanel h2{margin:0;font-size:21px}#xpPanel button{border-radius:11px;padding:8px 12px;background:#f1effc;font-weight:650}#xpPanel button[aria-pressed=true]{background:#5339cd;color:white}
+#xpPanel .tabs{display:flex;gap:8px;margin:12px 0}
+.prize{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #eeeef6}
+.prize b{white-space:nowrap;color:#5033bb;background:#efedff;border-radius:12px;padding:4px 8px;font-size:13px}.prize em{display:block;color:#60667e;font-size:13px;font-style:normal}.prize.now b{background:#d7ff9f;color:#28531a}
+#bar{background:#ffffff42;border-radius:8px;overflow:hidden}#bar span{flex:none}
+.meter .row{flex-wrap:wrap;gap:5px}#goal{font-size:13px}
+@media(max-width:620px){article>svg{top:41%;width:32%}#xpHelp{width:34px;height:34px;top:6px;right:7px}}
+</style><main><header><span><i>π</i> Математика</span><a class="user" href="./profile/index.html" aria-label="Открыть профиль Матвея"><span class="avatar" aria-hidden="true">М</span><span>Матвей<small>Профиль →</small></span></a></header>
+<aside hidden id="xpPanel" role="dialog" aria-labelledby="xpTitle">
+<div class="row"><h2 id="xpTitle">Как заработать XP</h2><button id="xpClose" aria-label="Закрыть">×</button></div>
+<div class="tabs"><button id="prizes" aria-pressed="true">Награды</button><button id="levels" aria-pressed="false">Уровни</button></div>
+<div id="prizeList"></div><div hidden id="levelList"></div></aside>
+<article><button id="xpHelp" aria-label="Правила XP" aria-haspopup="dialog" aria-controls="xpPanel" aria-expanded="false">?</button><svg viewBox="0 0 330 270" aria-hidden="true"><defs><linearGradient id="gold" x2="0.7" y2="1"><stop stop-color="#fffab6"/><stop offset="1" stop-color="#ffab23"/></linearGradient></defs>
 <g fill="none" stroke="#fff" opacity=".22"><circle cx="165" cy="135" r="118"/><circle cx="165" cy="135" r="100"/><ellipse cx="165" cy="135" rx="157" ry="48" transform="rotate(-23 165 135)"/></g>
 <path fill="#37289f" d="M165 43 245 88V186L165 234 85 186V88Z"/><path fill="url(#gold)" d="M165 30 245 78V174L165 222 85 174V78Z"/><path fill="#5432c2" stroke="#fff7ac" stroke-width="3" d="M165 47 230 86V166L165 205 100 166V86Z"/><path fill="#39209b" d="M165 47 100 166 165 205 230 166Z"/><path fill="#eba02b" d="M165 71 183 110 226 116 195 147 202 189 165 169 128 189 135 147 104 116 147 110Z"/><path fill="url(#gold)" d="M165 65 183 104 226 110 195 141 202 183 165 163 128 183 135 141 104 110 147 104Z"/><text id="rank" x="165" y="146" text-anchor="middle" font-size="46" font-weight="900" fill="#523399">1</text><path fill="#c6ff6e" d="M53 51l5 14 14 5-14 5-5 14-5-14-14-5 14-5zm215 113 6 18 18 6-18 6-6 18-6-18-18-6 18-6z"/><circle cx="275" cy="60" r="5" fill="#fff"/></svg>
-<small id="level"></small><h1 id="name"></h1><div class="meter"><div class="row"><b id="xp"></b><span id="goal"></span></div><div class="bar" id="bar"></div><small>+100 XP за каждое занятие</small></div></article>
+<small id="level"></small><h1 id="name"></h1><div class="meter"><div class="row"><b id="xp"></b><span id="goal"></span></div><div class="bar" id="bar"></div><small id="series"></small></div></article>
 <nav aria-label="Уровни"><div class="row"><small>ПУТЬ ПО УРОВНЯМ</small><b id="hint" aria-live="polite"></b></div><div id="road"></div></nav>
 <h2>Мои занятия</h2><div id="list"></div><footer id="total"></footer></main>
-<script src="./progress.js?v=d2bce8f"></script>
+<script src="./progress.js?v=xp01"></script>
 <script>
-const n=lessons.filter(l=>l.done).length,r=Math.floor(n/4),p=n%4
+const n=lessons.filter(l=>l.done).length,r=earnedXP.level-1,xp=earnedXP.xp
 const put=(id,t)=>document.getElementById(id).textContent=t
 put('rank',r+1);put('level','УРОВЕНЬ '+(r+1));const titles=['Исследователь','Следопыт','Навигатор','Стратег','Знаток','Мастер','Эксперт','Виртуоз','Чемпион','Легенда','Профи','Магистр']
 put('name',titles[r]||'Магистр')
 const el=id=>document.getElementById(id)
-const show=i=>put('hint',(i+1)+' · '+titles[i]+' · '+i*400+' XP')
+const show=i=>put('hint',(i+1)+' · '+titles[i]+' · '+thresholds[i]+' XP')
 let selected=r
 titles.forEach((title,i)=>{
  const b=document.createElement('button')
  b.textContent=i+1
  b.className=i===r?'current':i<r?'earned':''
  if(i===r)b.setAttribute('aria-current','step')
- b.setAttribute('aria-label','Уровень '+(i+1)+' · '+title+' · '+i*400+' XP')
+ b.setAttribute('aria-label','Уровень '+(i+1)+' · '+title+' · '+thresholds[i]+' XP')
  b.onmouseenter=b.onfocus=()=>show(i)
  b.onmouseleave=b.onblur=()=>show(selected)
  b.onclick=()=>{el('road').querySelector('.selected')?.classList.remove('selected');b.classList.add('selected');selected=i;show(i)}
  el('road').append(b)
 })
 show(r)
-put('xp',p*100+' / 400 XP');put('goal','До уровня '+(r+2)+' ещё '+(4-p)*100+' XP');if(r>=titles.length-1){put('goal','Высший уровень');put('xp',n*100+' XP')}put('total','Пройдено занятий · '+n+' из 44')
-document.getElementById('bar').innerHTML=Array.from({length:4},(_,i)=>'<span class="'+(i<p||r>=titles.length-1?'hit':'')+'"></span>').join('')
+const next=thresholds[r+1]
+put('xp',xp+' XP')
+put('goal',next?'До уровня '+(r+2)+' ещё '+(next-xp)+' XP':'Высший уровень')
+put('series','+100 XP за занятие · Серия '+earnedXP.streak+'/5')
+put('total','Пройдено занятий · '+n+' из 44')
+el('bar').innerHTML='<span class="hit" style="width:'+(next?100*(xp-thresholds[r])/(next-thresholds[r]):100)+'%"></span>'
+const help=el('xpHelp'),panel=el('xpPanel')
+const awards=[
+ ['📚 Занятие','За каждое завершённое занятие',100],
+ ['🔥 Серия занятий','За каждые 5 занятий подряд. Болезнь серию не прерывает.',150],
+ ['🎯 Тема освоена','За первые 8/10 или выше по основной теме',200],
+ ['🏆 Мастер раздела','Все темы раздела от 8/10 и успешная самостоятельная работа',500],
+ ['🎓 Прошёл экзамен','За сдачу ГВЭ-9. В профиле появится значок «Выпускник».',1000]]
+el('prizeList').innerHTML=awards.map(([name,desc,value])=>'<div class="prize"><div>'+name+'<em>'+desc+'</em></div><b>+'+value+' XP</b></div>').join('')+
+ '<p>Награды складываются. За тему, раздел и экзамен бонус дают один раз. Ошибки и снижение оценки не отнимают XP.</p><details><summary>Мои '+xp+' XP</summary><div style="padding:0 14px 14px">'+earnedXP.amounts.map((v,i)=>v?awards[i][0]+' · '+v+' XP<br>':'').join('')+rewards.topics.join(', ')+'</div></details><details><summary>10 разделов</summary><ol>'+sectionNames.map(s=>'<li>'+s+'</li>').join('')+'</ol></details>'
+el('levelList').innerHTML=titles.map((title,i)=>'<div class="prize '+(i===r?'now':'')+'">'+(i+1)+' · '+title+(i===r?' ✓':'')+'<b>'+thresholds[i]+' XP</b></div>').join('')
+function switchPage(levels){
+ el('levelList').hidden=!levels;el('prizeList').hidden=levels
+ el('levels').setAttribute('aria-pressed',String(levels));el('prizes').setAttribute('aria-pressed',String(!levels))
+ panel.scrollTop=0
+}
+el('levels').onclick=()=>switchPage(true);el('prizes').onclick=()=>switchPage(false)
+let pinned=false,delay
+function hideXP(){clearTimeout(delay);panel.hidden=true;help.setAttribute('aria-expanded','false');pinned=false}
+function openXP(){
+ clearTimeout(delay);panel.hidden=false;help.setAttribute('aria-expanded','true')
+ const b=help.getBoundingClientRect()
+ panel.style.left=Math.max(6,b.right-panel.offsetWidth)+'px'
+ panel.style.top=Math.max(6,Math.min(innerHeight-panel.offsetHeight-10,b.bottom+4))+'px'
+}
+function leaveXP(){if(!pinned)delay=setTimeout(hideXP,300)}
+help.onpointerenter=e=>{if(e.pointerType==='mouse')openXP()}
+help.onpointerleave=leaveXP
+panel.onpointerenter=()=>clearTimeout(delay);panel.onpointerleave=leaveXP
+help.onclick=()=>{if(pinned)return hideXP();pinned=true;openXP();el('xpClose').focus({preventScroll:true})}
+el('xpClose').onclick=()=>{hideXP();help.focus({preventScroll:true})}
+document.addEventListener('keydown',e=>{if(!panel.hidden&&e.key==='Escape')el('xpClose').click()})
+document.addEventListener('pointerdown',e=>{if(!panel.contains(e.target)&&e.target!==help)hideXP()})
+window.addEventListener('resize',hideXP)
 const headings=['Алгебра · Диагностика','Геометрия · Часть 1','Алгебра · Завершение диагностики','Геометрия · Часть 2']
 const plans={3:[["05–09","x","Линейные уравнения","Размяться на знакомом уравнении и проверить ответ подстановкой."],["09–15","½","Дроби и отрицательные числа","Предсказать знак результата и привести дроби к общему знаменателю."],["15–22","√","Подстановка и квадратные корни","Различить 2x и x², затем упростить выражение с корнями."],["22–35","↗","Функции и графики","Построить прямую по точкам. Узнать прямую, параболу и гиперболу по формуле."],["35–45","☕","Перерыв","Отдохнуть от экрана."],["45–55","≤","Неравенства","Решить неравенство и отметить на числовой прямой, входит ли граница в ответ."],["55–64","%","Проценты","Найти процент от числа и определить, что остаётся неизменным при сушке фруктов."],["64–71","⚄","Вероятность","Посчитать благоприятные исходы и выяснить, как меняется шанс после первого выбора без возвращения."],["71–75","✓","Итоги","Самостоятельно решить похожее задание с новыми числами."]],4:[["05–10","△","Пифагор и углы","Найти катет и отличить смежные углы от вертикальных."],["10–19","▱","Четырёхугольники","Найти площадь, периметр и диагональ."],["19–25","◇","Ромб и квадрат","Вычислить площадь ромба и диагональ квадрата."],["25–35","○","Окружность и круг","Связать радиус вписанной окружности со стороной квадрата."],["35–45","☕","Перерыв","Отдохнуть от экрана."],["45–52","∠","Касательная и вписанные углы","Найти углы по рисунку и выделить нужную дугу."],["52–59","▱","Трапеция","Найти среднюю линию и площадь."],["59–65","∼","Подобие треугольников","Сравнить, как меняются периметр и площадь при увеличении фигуры."],["65–70","?","Блиц","Проверить утверждения и привести контрпример."],["70–73","↻","Повторная проверка","Решить задачу с новыми числами самостоятельно."],["73–75","✓","Итоги","Объяснить один удачный шаг и выбрать тему для повторения."]]}
 function agenda(rows){
