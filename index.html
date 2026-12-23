@@ -120,7 +120,7 @@ article .scout{width:42%;height:88%;right:0;top:56%;pointer-events:none}
 <small id="level"></small><h1 id="name"></h1><div class="meter"><div class="row"><div><b id="xp"></b> <span id="target"></span></div><button id="xpHelp" aria-label="Правила XP" aria-haspopup="dialog" aria-controls="xpPanel" aria-expanded="false"><span aria-hidden="true">?</span> Правила</button></div><div class="bar" id="bar" role="progressbar" aria-label="Общий опыт" aria-valuemin="0"></div><div id="goal"></div></div></article>
 <nav aria-label="Уровни"><div class="row"><small>ПУТЬ ПО УРОВНЯМ</small><b id="hint" aria-live="polite"></b></div><div id="road"></div></nav>
 <h2>Мои занятия</h2><div id="list"></div><footer id="total"></footer></main>
-<script src="./progress.js?v=l03"></script>
+<script src="./progress.js?v=bonus02"></script>
 <script>
 const n=lessons.filter(l=>l.done).length,r=earnedXP.level-1,xp=earnedXP.xp
 const put=(id,t)=>document.getElementById(id).textContent=t
@@ -178,9 +178,12 @@ const awards=[
  ['🔥 Серия занятий','За каждые 5 занятий подряд. Болезнь серию не прерывает.',150],
  ['🎯 Тема освоена','За первые 8/10 или выше по основной теме',200],
  ['🏆 Мастер раздела','Все темы раздела от 8/10 и успешная самостоятельная работа',500],
- ['🎓 Прошёл экзамен','За сдачу ГВЭ-9. В профиле появится значок «Выпускник».',1000]]
+ ['🎓 Прошёл экзамен','За сдачу ГВЭ-9. В профиле появится значок «Выпускник».',1000],
+ ['↗ Возвращение','После снижения ниже 8/10 снова набери 8 или больше',100],
+ ['💎 На отлично','Впервые получи 10/10 по основной теме',150]]
+const badgeNames={2:earnedXP.badges.mastered,5:earnedXP.badges.recovered,6:earnedXP.badges.perfect}
 el('prizeList').innerHTML=awards.map(([name,desc,value])=>'<div class="prize"><div>'+name+'<em>'+desc+'</em></div><b>+'+value+' XP</b></div>').join('')+
- '<p>Награды складываются. За тему, раздел и экзамен бонус дают один раз. Ошибки и снижение оценки не отнимают XP.</p><details><summary>Мои '+xp+' XP</summary><div style="padding:0 14px 14px">'+earnedXP.amounts.map((v,i)=>v?awards[i][0]+' · '+v+' XP<br>':'').join('')+rewards.topics.join(', ')+'</div></details><details><summary>10 разделов</summary><ol>'+sectionNames.map(s=>'<li>'+s+'</li>').join('')+'</ol></details>'
+ '<p>Награды складываются. Каждый из трёх бонусов по теме можно получить один раз. За раздел и экзамен тоже награждаем один раз. Ошибки и снижение оценки не отнимают XP.</p><details><summary>Мои '+xp+' XP</summary><div style="padding:0 14px 14px">'+earnedXP.amounts.map((v,i)=>v?awards[i][0]+' · '+v+' XP<br>'+[...(badgeNames[i]||[])].join(', ')+'<br>':'').join('')+'</div></details><details><summary>10 разделов</summary><ol>'+sectionNames.map(s=>'<li>'+s+'</li>').join('')+'</ol></details>'
 el('levelList').innerHTML=titles.map((title,i)=>'<div class="prize '+(i===r?'now':'')+'">'+(i+1)+' · '+title+(i===r?' ✓':'')+'<b>'+thresholds[i]+' XP</b></div>').join('')
 function switchPage(levels){
  el('levelList').hidden=!levels;el('prizeList').hidden=levels
