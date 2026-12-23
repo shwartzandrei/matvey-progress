@@ -147,14 +147,18 @@ function drawRank(i){
  el('scout').setAttribute('aria-label','Лисёнок с учебником · '+titles[i])
 }
 drawRank(r)
-const show=i=>put('hint',(i<r?'Пройдено · ':i===r?'Сейчас · ':'')+titles[i]+' · '+thresholds[i].toLocaleString('ru-RU')+' XP')
+const rankHint=i=>{
+ const points=i===r?xp:thresholds[i]
+ return (i<r?'Пройдено · ':i===r?'Сейчас · ':'')+titles[i]+' · '+(i===r?'':'от ')+points.toLocaleString('ru-RU')+' XP'
+}
+const show=i=>put('hint',rankHint(i))
 let selected=r
 titles.forEach((title,i)=>{
  const b=document.createElement('button')
  b.textContent=i<r?'✓':i+1
  b.className=i===r?'current':i<r?'earned':''
  if(i===r)b.setAttribute('aria-current','step')
- b.setAttribute('aria-label',(i<r?'Пройдено · ':i===r?'Текущий · ':'')+'Уровень '+(i+1)+' · '+title+' · '+thresholds[i]+' XP')
+ b.setAttribute('aria-label','Уровень '+(i+1)+' · '+rankHint(i))
  b.onmouseenter=b.onfocus=()=>show(i)
  b.onmouseleave=b.onblur=()=>show(selected)
  b.onclick=()=>{el('road').querySelector('.selected')?.classList.remove('selected');b.classList.add('selected');selected=i;show(i)}
@@ -184,7 +188,7 @@ const awards=[
 const badgeNames={2:earnedXP.badges.mastered,5:earnedXP.badges.recovered,6:earnedXP.badges.perfect}
 el('prizeList').innerHTML=awards.map(([name,desc,value])=>'<div class="prize"><div>'+name+'<em>'+desc+'</em></div><b>+'+value+' XP</b></div>').join('')+
  '<p>Награды складываются. Каждый из трёх бонусов по теме можно получить один раз. За раздел и экзамен тоже награждаем один раз. Ошибки и снижение оценки не отнимают XP.</p><details><summary>Мои '+xp+' XP</summary><div style="padding:0 14px 14px">'+earnedXP.amounts.map((v,i)=>v?awards[i][0]+' · '+v+' XP<br>'+[...(badgeNames[i]||[])].join(', ')+'<br>':'').join('')+'</div></details><details><summary>10 разделов</summary><ol>'+sectionNames.map(s=>'<li>'+s+'</li>').join('')+'</ol></details>'
-el('levelList').innerHTML=titles.map((title,i)=>'<div class="prize '+(i===r?'now':'')+'">'+(i+1)+' · '+title+(i===r?' ✓':'')+'<b>'+thresholds[i]+' XP</b></div>').join('')
+el('levelList').innerHTML=titles.map((title,i)=>'<div class="prize '+(i===r?'now':'')+'">'+(i+1)+' · '+title+(i===r?' ✓':'')+'<b>от '+thresholds[i]+' XP</b></div>').join('')
 function switchPage(levels){
  el('levelList').hidden=!levels;el('prizeList').hidden=levels
  el('levels').setAttribute('aria-pressed',String(levels));el('prizes').setAttribute('aria-pressed',String(!levels))
