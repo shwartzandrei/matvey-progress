@@ -69,7 +69,18 @@ article .scout{width:42%;height:88%;right:0;top:56%;pointer-events:none}
 
 @media(max-width:620px){article .scout{width:36%;height:95px;top:96px;right:-1%}#xpHelp{top:11px;right:13px}article h1{margin-top:24px}.meter{margin-top:42px;width:100%}#bar{margin-top:12px}}
 @media(max-width:370px){article .scout{width:30%;top:92px}article h1{font-size:23px}}
-.topicHead{display:flex;align-items:baseline;gap:3px 12px;flex-wrap:wrap}.outcome{font-size:13px;font-weight:700;color:#66708a;white-space:nowrap}.outcome.done{color:#087550}.outcome.work{color:#995100}.outcome.later{color:#5943bf}.agenda p.follow{font-size:14px;color:#434666;font-weight:550}</style><main><header><span><i>π</i> Математика</span><a class="user" href="./profile/index.html" aria-label="Открыть профиль Матвея"><span class="avatar" aria-hidden="true">М</span><span>Матвей<small>Профиль →</small></span></a></header>
+.topicHead{display:flex;align-items:baseline;gap:3px 12px;flex-wrap:wrap}.outcome{font-size:13px;font-weight:700;color:#66708a;white-space:nowrap}.outcome.done{color:#087550}.outcome.work{color:#995100}.outcome.later{color:#5943bf}.agenda p.follow{font-size:14px;color:#434666;font-weight:550}nav[aria-label="Уровни"]{container-type:inline-size}
+#road{display:block;position:relative;aspect-ratio:800/290;border-radius:18px;isolation:isolate;margin:16px 0 0;background:#b8df91}
+#road .scene{position:absolute;inset:0;transform:none;width:100%;height:100%;z-index:0;border-radius:inherit}
+#road button{width:44px;height:44px;min-height:44px;background:transparent;border:0;position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;cursor:pointer;outline:none}
+#road button span{display:grid;place-items:center;width:22px;height:22px;background:#8993a5;border:4px solid white;box-shadow:0 3px 0 #667282,0 5px 9px #34553950;border-radius:50%;transition:transform .18s}
+#road .passed span{width:30px;height:30px;color:white;font-size:19px;background:#099969;box-shadow:0 3px #067957}
+#road .here span{width:42px;height:42px;background:#613fc9;font-size:26px;box-shadow:0 0 0 5px #ffe376,0 5px 10px #4446}
+#road button:hover{outline:none}#road button:focus-visible{outline:2px solid #402179;border-radius:50%}#road button.peek{z-index:4}#road button.peek span{transform:translateY(-3px) scale(1.1)}
+#road output{display:none;position:absolute;bottom:calc(100% + 7px);transform:translateX(-50%);width:max-content;max-width:min(235px,90cqw);font:600 14px/1.45 system-ui;padding:9px 13px;border-radius:13px;background:#282040;color:white;box-shadow:0 5px 16px #23204433;pointer-events:none}
+#road button.peek output{display:block}
+@container(max-width:589px){#road{aspect-ratio:340/460}}
+</style><main><header><span><i>π</i> Математика</span><a class="user" href="./profile/index.html" aria-label="Открыть профиль Матвея"><span class="avatar" aria-hidden="true">М</span><span>Матвей<small>Профиль →</small></span></a></header>
 <aside hidden id="xpPanel" role="dialog" aria-labelledby="xpTitle">
 <div class="row"><h2 id="xpTitle">Как заработать XP</h2><button id="xpClose" aria-label="Закрыть">×</button></div>
 <div class="tabs"><button id="prizes" aria-pressed="true">Награды</button><button id="levels" aria-pressed="false">Уровни</button></div>
@@ -151,20 +162,72 @@ const rankHint=i=>{
  const points=i===r?xp:thresholds[i]
  return (i<r?'Пройдено · ':i===r?'Сейчас · ':'')+titles[i]+' · '+(i===r?'':'от ')+points.toLocaleString('ru-RU')+' XP'
 }
-const show=i=>put('hint',rankHint(i))
-let selected=r
-titles.forEach((title,i)=>{
+const map=el('road')
+const buttons=titles.map((title,i)=>{
  const b=document.createElement('button')
- b.textContent=i<r?'✓':i+1
- b.className=i===r?'current':i<r?'earned':''
+ b.className=i===r?'here':i<r?'passed':'future'
+ b.innerHTML='<span aria-hidden="true">'+(i===r?'🦊':i<r?'✓':'')+'</span>'
  if(i===r)b.setAttribute('aria-current','step')
- b.setAttribute('aria-label','Уровень '+(i+1)+' · '+rankHint(i))
- b.onmouseenter=b.onfocus=()=>show(i)
- b.onmouseleave=b.onblur=()=>show(selected)
- b.onclick=()=>{el('road').querySelector('.selected')?.classList.remove('selected');b.classList.add('selected');selected=i;show(i)}
- el('road').append(b)
+ const label='Уровень '+(i+1)+' · '+rankHint(i)
+ b.setAttribute('aria-label',label)
+ const tip=document.createElement('output')
+ tip.textContent=label
+ tip.setAttribute('aria-hidden','true')
+ b.append(tip)
+ function hide(){b.classList.remove('peek')}
+ function peek(){
+  buttons.forEach(x=>x.classList.remove('peek'))
+  b.classList.add('peek')
+  const x=b.offsetLeft,w=tip.offsetWidth
+  tip.style.left=Math.max(w/2+6,Math.min(map.clientWidth-w/2-6,x))-x+22+'px'
+ }
+ b.onmouseenter=b.onfocus=b.onclick=peek
+ b.onmouseleave=b.onblur=hide
+ b.onkeydown=e=>{if(e.key==='Escape')hide()}
+ map.append(b)
+ return b
 })
-show(r)
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#road button'))buttons.forEach(x=>x.classList.remove('peek'))})
+put('hint',rankHint(r))
+function landscape(){
+ const small=map.clientWidth<590
+ const W=small?340:800,H=small?460:290
+ const pts=small?[[42,404],[118,370],[211,395],[295,349],[241,294],[132,299],[44,252],[100,196],[202,221],[286,176],[237,120],[142,131]]:[[48,215],[112,161],[182,184],[234,235],[315,211],[355,133],[430,106],[496,165],[543,228],[621,220],[662,150],[739,115]]
+ let seed=132
+ const rand=()=>((seed=seed*16807%2147483647)/2147483647)
+ const group=(x,y,k,s)=>'<g transform="translate('+x+' '+y+') scale('+k+')">'+s+'</g>'
+ const hill='<path fill="#8fbbbe" d="M-65 0L-10-88Q0-106 10-88L65 0"/><path fill="#659eac" d="M0-96L10-88L65 0H19Z"/><path fill="#fffbed" d="M-26-62L-9-90Q0-105 10-88L27-61 8-69 0-58-10-70Z"/>'
+ const pine='<ellipse rx="17" ry="5" fill="#438650" opacity=".32"/><path stroke="#885235" stroke-width="6" d="M0 0V-18"/><path fill="#176d59" d="M-18-9L-8-27H-14L0-56 14-27H8L18-9Q0-2-18-9"/><path fill="#38a667" d="M-18-9L-8-27H-14L0-56 2-29-3-30 6-14Z"/><path fill="#94d65c" d="M-14-27L0-56-1-36Z"/>'
+ const tower='<path fill="#fff1cd" stroke="#674674" stroke-width="2" d="M-12 0V-45H12V0"/><path fill="#dec0a5" d="M4-44H11V-1H4Z"/><path fill="#6351c9" stroke="#493680" stroke-width="2" d="M-17-44L0-75 17-44Z"/><path fill="#aa90ff" d="M-14-46L0-72-4-46Z"/><path fill="#543675" d="M-3-26V-34Q0-40 3-34V-26Z"/>'
+ const castle='<ellipse rx="59" ry="12" fill="#52894b" opacity=".43"/><path stroke="#493275" stroke-width="3" d="M0-88V-122"/><path fill="#f45357" d="M1-122l31 7-31 8Z"/>'+group(0,-19,1.12,tower)+group(-33,0,.94,tower)+group(33,0,.94,tower)+'<path fill="#ffe1a8" stroke="#654374" stroke-width="2" d="M-26 0V-29h9v6h10v-6H7v6h10v-6h9V0Z"/><path fill="#553556" d="M-9 0V-11A9 9 0 0 1 9-11V0Z"/>'
+ const [cx,cy]=pts[11]
+ let art='<svg class="scene" aria-hidden="true" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#98def6"/><stop offset="1" stop-color="#fffaca"/></linearGradient><linearGradient id="field" x2="0" y2="1"><stop stop-color="#9ad882"/><stop offset=".5" stop-color="#c1e782"/><stop offset="1" stop-color="#8fce64"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#sky)"/><circle cx="61" cy="40" r="22" fill="#fff5aa"/>'
+ for(let i=0;i<W+90;i+=79)art+=group(i,104,.58+rand()*.45,hill)
+ art+='<path fill="#62b881" d="M0 76Q100 43 198 88T405 77T610 91T840 72V160H0Z"/><path fill="url(#field)" d="M0 105Q130 69 230 98T450 92T650 95T850 88V500H0Z"/>'
+ const pond=small?[54,135]:[491,265]
+ for(let j=0;j<3;j++)art+=group(...pond,1,'<ellipse rx="'+(62-j*6)+'" ry="'+(24-j*3)+'" fill="'+['#76b96c','#fff0b0','#41bfda'][j]+'"/>')
+ art+=group(...pond,1,'<path stroke="#bafcff" stroke-width="3" stroke-linecap="round" d="M-33 0h18m12 7h30M3-6h11"/>')
+ for(let j=0;j<240;j++){
+ const x=rand()*W,y=104+rand()*(H-100)
+ if(Math.hypot((x-pond[0])*.42,y-pond[1])<28||Math.hypot(x-cx,y-cy)<55)continue
+ if(j<60&&Math.hypot((x-pond[0])*.42,y-pond[1]-20)>35&&pts.every(([a,b])=>Math.hypot(a-x,b-y+12)>56))art+=group(x,y,.42+rand()*.54,pine)
+ else art+=group(x,y,.45+rand()*.7,j%4?'<path stroke="#83bf5b" stroke-width="2" fill="none" d="M-3-3L0 0 3-5"/>':'<circle r="3" fill="#fff9cd"/><circle r="1.5" fill="#ffb535"/>')
+ }
+ let path='M'+pts[0],parts=[path]
+ for(let i=1;i<12;i++){
+ let a=pts[i-1],b=pts[i],c=pts[i-2]||a,d=pts[i+1]||b
+ path+=' C'+a.map((v,k)=>v+(b[k]-c[k])/6)+' '+b.map((v,k)=>v-(d[k]-a[k])/6)+' '+b
+ parts.push(path)
+ }
+ for(let [width,color] of [[26,'#c89e5e'],[23,'#fff2bb'],[17,'#eabb77']])art+='<path fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" d="'+path+'"/>'
+ art+='<path d="'+path+'" stroke="#fff1ba" fill="none" stroke-width="3" stroke-dasharray="4 9"/><path d="'+parts[r]+'" fill="none" stroke="#13a474" stroke-width="11" stroke-linecap="round"/>'+group(cx,cy-14,small?.86:.79,castle)+'</svg>'
+ map.querySelector('.scene')?.remove()
+ map.insertAdjacentHTML('afterbegin',art)
+ buttons.forEach((b,i)=>{b.style.left=pts[i][0]/W*100+'%';b.style.top=pts[i][1]/H*100+'%'})
+}
+landscape()
+if(window.ResizeObserver)new ResizeObserver(landscape).observe(map)
+else window.addEventListener('resize',landscape)
 const next=thresholds[r+1]
 const fmtXP=value=>value.toLocaleString('ru-RU')
 put('xp',fmtXP(xp)+' XP')
