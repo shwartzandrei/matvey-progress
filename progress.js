@@ -32,12 +32,35 @@ const geometryGroups = [
 // Не удалять при снижении баллов. Разделы добавлять после самостоятельной работы.
 const rewards={
  topics:['Линейные уравнения'],
+ history:{'Линейные уравнения':[8,6]},
  sections:[],
  examPassed:false
 }
 const sectionNames=['Числа и дроби','Степени и корни','Уравнения','Функции и графики','Неравенства','Проценты и текстовые задачи','Вероятность и статистика','Углы и треугольники','Четырёхугольники и площади','Окружность и круг']
 const thresholds=[0,400,1000,1800,2800,4000,5400,7000,9000,11500,14500,18000]
-function experience(events,ledger){
+function topicBonuses(history, current, previous){
+ const mastered=new Set(previous), recovered=new Set(), perfect=new Set(), pending=new Set()
+ for(const topic of new Set([...Object.keys(history),...Object.keys(current)])){
+  let reached=false, dropped=false
+  for(const score of [...(history[topic]||[]),current[topic]]){
+   if(!Number.isFinite(score)||score<1||score>10)continue
+   if(score<8){if(reached)dropped=true;continue}
+   mastered.add(topic)
+   if(dropped)recovered.add(topic)
+   if(score===10)perfect.add(topic)
+   reached=true
+  }
+  if(dropped&&!recovered.has(topic))pending.add(topic)
+ }
+ return {mastered,recovered,perfect,pending}
+}
+const currentScores={...scores}
+for(const [name,manual,items] of geometryGroups){
+ const values=Object.values(items).filter(Number.isFinite)
+ currentScores[name]=manual??Math.round(values.reduce((a,b)=>a+b,0)/values.length)
+}
+function experience(events,ledger,current=currentScores){
+ const badges=topicBonuses(ledger.history||{},current,ledger.topics)
  let streak=0,series=0,count=0
  for(const event of events){
   if(event.breakStreak)streak=0
@@ -45,9 +68,9 @@ function experience(events,ledger){
   count++
   if(++streak===5){series++;streak=0}
  }
- const amounts=[count*100,series*150,new Set(ledger.topics).size*200,new Set(ledger.sections.filter(s=>sectionNames.includes(s))).size*500,ledger.examPassed?1000:0]
+ const amounts=[count*100,series*150,badges.mastered.size*200,new Set(ledger.sections.filter(s=>sectionNames.includes(s))).size*500,ledger.examPassed?1000:0,badges.recovered.size*100,badges.perfect.size*150]
  const xp=amounts.reduce((sum,v)=>sum+v,0)
  const level=thresholds.filter(t=>t<=xp).length
- return {xp,level,amounts,streak}
+ return {xp,level,amounts,streak,badges}
 }
 const earnedXP=experience(lessons,rewards)
