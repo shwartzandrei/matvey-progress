@@ -35,7 +35,7 @@ h3{margin:28px 0 0;padding-top:20px;border-top:1px solid #eceef5;font-size:20px;
 </style><main><header><a href="../index.html">← К занятиям</a><small>МОЙ ПРОФИЛЬ</small></header><section><div class="row"><div class="avatar" aria-hidden="true">М</div><div><h2>Матвей</h2><div class="sub">Сила навыков · <span id="ready"></span></div></div><button id="help" aria-label="Правила и шкала навыков" aria-haspopup="dialog">?</button></div>
 <div id="graduate" hidden style="background:#fff0c1;padding:14px;border-radius:14px;font-weight:750;margin:20px 0">🎓 Выпускник · ГВЭ-9 сдан · +1 000 XP</div><h3>Алгебра</h3><div class="grid" id="skills"></div><h3>Геометрия</h3><div class="grid" id="geometry"></div><div class="sub" id="pending">Углы, треугольники и теорема Пифагора — впереди. Баллы появятся после проверки.</div><div class="note" id="note"></div></section>
 <dialog id="rules" aria-labelledby="heading"><div class="row"><h2 id="heading">Как это работает</h2><button id="close" aria-label="Закрыть">×</button></div>
-<p>За занятие ты получаешь 100 XP, за каждые пять подряд ещё 150 XP. Впервые набрав 8/10 по основной теме, получаешь 200 XP. За освоенный раздел с самостоятельной работой — 500 XP, за сдачу ГВЭ-9 — 1 000 XP и значок «Выпускник».</p><p>Все награды сохраняются. Шкала уровней открывается по знаку вопроса на главной странице.</p>
+<p>За занятие ты получаешь 100 XP, за каждые пять подряд ещё 150 XP. Впервые набрав 8/10 по основной теме, получаешь 200 XP. Если оценка упала ниже 8, вернись к 8/10 или выше и получи ещё 100 XP. Первые 10/10 дают ещё 150 XP. Каждый из трёх бонусов доступен один раз по каждой основной теме. За освоенный раздел с самостоятельной работой — 500 XP, за сдачу ГВЭ-9 — 1 000 XP и значок «Выпускник».</p><p>Все награды сохраняются. Шкала уровней открывается по знаку вопроса на главной странице.</p>
 <p>Сила навыка показывает, насколько уверенно ты решаешь задачи по теме. Её обновляет преподаватель после практики.</p>
 <b class="key" style="background:#ffe5e1;color:#993629">1–3 · Разбираем вместе</b>
 <b class="key" style="background:#ffefda;color:#924900">4–5 · Решаю с подсказкой</b>
@@ -43,7 +43,7 @@ h3{margin:28px 0 0;padding-top:20px;border-top:1px solid #eceef5;font-size:20px;
 <b class="key" style="background:#daf8e8;color:#116343">8–10 · Знаю хорошо, тема готова</b>
 <p>Баллы отражают работу на занятиях. Для группы используем округлённое среднее или оценку преподавателя. Зелёный цвет означает, что тема освоена.</p></dialog>
 </main>
-<script src="../progress.js?v=l03"></script>
+<script src="../progress.js?v=bonus02"></script>
 <script>
 const put=(id,t)=>document.getElementById(id).textContent=t
 const el=id=>document.getElementById(id)
@@ -90,6 +90,12 @@ for(const [topic,v] of stats){
  box.style.setProperty('--tone',tone);box.style.setProperty('--ink',ink)
  box.innerHTML='<div class="skill"><span></span><b>'+(v||'—')+' / 10</b></div><div class="scale" aria-hidden="true">'+Array.from({length:10},(_,i)=>'<span class="'+(i<v?'on':'')+'"></span>').join('')+'</div>'
  box.querySelector('span').textContent=topic
+ if(earnedXP.badges.pending.has(topic)||earnedXP.badges.perfect.has(topic)||earnedXP.badges.recovered.has(topic)){
+  const mark=document.createElement('small')
+  mark.style.cssText='display:block;color:#5443af;font-size:13px;margin-top:6px'
+  mark.textContent=[earnedXP.badges.pending.has(topic)?'Цель · вернись к 8/10 и получи +100 XP':'',earnedXP.badges.recovered.has(topic)?'✓ Возвращение +100 XP':'',earnedXP.badges.perfect.has(topic)?'✓ На отлично +150 XP':''].filter(Boolean).join(' · ')
+  box.append(mark)
+ }
  const geometry=groups.has(topic)
  if(geometry)info(box,topic,groups.get(topic).items)
  el(geometry?'geometry':'skills').append(box)
