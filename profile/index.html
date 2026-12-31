@@ -43,7 +43,7 @@ h3{margin:28px 0 0;padding-top:20px;border-top:1px solid #eceef5;font-size:20px;
 <b class="key" style="background:#daf8e8;color:#116343">8–10 · Знаю хорошо, тема готова</b>
 <p>Баллы отражают работу на занятиях. Для группы используем округлённое среднее или оценку преподавателя. Зелёный цвет означает, что тема освоена.</p></dialog>
 </main>
-<script src="../progress.js?v=dec30"></script>
+<script src="../progress.js?v=l05xp"></script>
 <script>
 const put=(id,t)=>document.getElementById(id).textContent=t
 const el=id=>document.getElementById(id)
@@ -95,6 +95,13 @@ for(const [topic,v] of stats){
   mark.style.cssText='display:block;color:#5443af;font-size:13px;margin-top:6px'
   mark.textContent=[earnedXP.badges.pending.has(topic)?'Цель · вернись к 8/10 и получи +100 XP':'',earnedXP.badges.recovered.has(topic)?'✓ Возвращение +100 XP':'',earnedXP.badges.perfect.has(topic)?'✓ На отлично +150 XP':''].filter(Boolean).join(' · ')
   box.append(mark)
+ }
+ const change=rewards.history[topic]
+ if(change?.length>1){
+  const trend=document.createElement('small')
+  trend.style.cssText='display:block;color:#12654e;margin-top:5px;font-weight:650'
+  trend.textContent='Последнее изменение · '+change.at(-2)+' → '+v+' из 10'
+  box.append(trend)
  }
  const geometry=groups.has(topic)
  if(geometry)info(box,topic,groups.get(topic).items)
